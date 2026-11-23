@@ -97,14 +97,15 @@
 高性能、AI 友好的文件变动监听。
 - **API**: `Start`, `EasyStart`, `Watcher`
 
-### go/keys v1.5.13
+### go/keys v1.5.14
+- **已发布 v1.5.14**：CLI 加解密支持终端隐藏输入和按字节保真的管道，命名密钥可使用代理免输主密码。
 - **已发布 / Released v1.5.13**: Go 自包含导出；CLI 认证前帮助、--non-interactive、严格解密和非零失败退出；新增 LoadPasswordStrict。
 - **v1.5.11**: AES-GCM 密钥文件、密码文件、CLI/REPL 写入随机 IV 新格式，兼容旧读取和导出回调；CBC/SM4 不变。使用正式 crypto v1.5.9、crypto-sm v1.5.8 验证，无 replace；须先升级接收端。
 密钥管理与跨语言加固加密工具。
 - **CLI 命令**：`keys list/create/remove`、`keys export <名> <语言>`、`keys keep-key <名> [--ttl 时长]`、`keys forget-key <名>` / `keys forget-key --all`、`keys <名> list/create/remove/encrypt/decrypt`。
-- **临时导出授权**：按用户及密钥库隔离的内存代理，支持跨终端导出、可选 TTL、源文件指纹失效和主动清除；不持久化凭证或缓存主密码，密码管理命令仍独立验证。
+- **临时密钥授权**：`keys list-keep-key` 显示当前密钥库的缓存密钥及到期时间。默认保留 24 小时，支持 `1d` 等写法。内存代理按用户和密钥库隔离，支持导出、加密、解密、源文件指纹校验及主动清除。
 - **导出与存储**：五种语言保留 12～16 字节 IV；Go 直接设置默认 AES（观察者需在包变量初始化时注册）。严格密钥认证、目录边界约束、独占创建及 Unix 0600 敏感文件权限。
-- **新增 Library API**：`RemoveKeystore`、`KeySet.SourceFingerprint`。Windows 代理和库可交叉编译，CLI 仍受 shell v1.5.8 平台隔离问题阻塞。
+- **新增 Library API**：`RemoveKeystore`、`KeySet.SourceFingerprint`、`OpenMemoryKeySet`。Windows 代理和库可交叉编译，CLI 仍受 shell v1.5.8 平台隔离问题阻塞。
 
 ### go/log v1.5.21
 - **已发布 / Released v1.5.21**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.

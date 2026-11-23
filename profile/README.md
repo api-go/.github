@@ -98,14 +98,15 @@ AI-friendly file watching.
 - **API**: `Start`, `EasyStart`, `Watcher`
 - **CLI**: `watch` — 文件变更时执行命令，支持 `-go`/`-web`/`-js`/`-py` 预设
 
-### go/keys v1.5.13
+### go/keys v1.5.14
+- **Released v1.5.14**: Hidden terminal input and byte-preserving pipelines for CLI encryption and decryption. Named keys can use the agent without prompting.
 - **已发布 / Released v1.5.13**: Go self-contained export; CLI help before authentication, --non-interactive, strict decryption and nonzero failures; LoadPasswordStrict.
 - **v1.5.11**: AES-GCM keystore/password/CLI/REPL writes use embedded random IVs, retaining legacy reads and export callbacks. CBC/SM4 formats unchanged. Release validation uses published crypto v1.5.9 and crypto-sm v1.5.8, without replacements. Upgrade receivers before enabling new writers.
 Secret management and cross-language encryption tool.
 - **CLI**: `keys list/create/remove`, `keys export <name> <language>`, `keys keep-key <name> [--ttl duration]`, `keys forget-key <name>` / `keys forget-key --all`, `keys <name> list/create/remove/encrypt/decrypt`.
-- **Temporary export authorization**: per-user, per-store in-memory agent; cross-terminal exports, optional TTL, source-file fingerprint invalidation, and explicit clearing. No persisted credentials or cached master password; password commands retain their own authentication.
+- **Temporary key authorization**: `keys list-keep-key` reports key names and expiry in the current store. `keep-key` defaults to 24 hours and accepts durations such as `1d`. The per-user, per-store agent supports export, encryption and decryption, checks the source-file fingerprint and supports explicit clearing.
 - **Exports and storage**: preserve 12–16 byte IVs in all five languages; Go directly sets default AES (register observers during package variable initialization). Strict keystore authentication, confined paths, exclusive key creation and Unix 0600 secret files.
-- **Library additions**: `RemoveKeystore`, `KeySet.SourceFingerprint`. Windows agent/library cross-compile; the CLI remains blocked by shell v1.5.8 platform isolation.
+- **Library additions**: `RemoveKeystore`, `KeySet.SourceFingerprint`, `OpenMemoryKeySet`. Windows agent/library cross-compile; the CLI remains blocked by shell v1.5.8 platform isolation.
 
 ### go/log v1.5.21
 - **已发布 / Released v1.5.21**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
