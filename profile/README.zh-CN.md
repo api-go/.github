@@ -198,7 +198,8 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 核心微服务框架。
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.29
+### go/gateway v1.5.30
+- **已发布 v1.5.30**：管理台新建 Host 默认 `GET /healthz`、期望 HTTP 200。手动测试遇到 404 时可试探并显式采用首页，定时检查使用已发布路径。监控任务失败时记录原因和可定位的 Host。
 - **已发布 / Released v1.5.29**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Host 回收站**：删除保留完整草稿/发布/历史与加密凭据；恢复原发布配置并保留独立草稿，冲突拒绝、修订号递增；仅回收站可永久删除。复用共享状态 CAS、同步、重启/灾后恢复、脱敏与按 Host 授权 API。
 - **ACL**：Scope 保护范围 + Allow 放行条件，范围内默认拒绝、放行 OR、重叠范围 AND；规则摘要列表与独立编辑弹窗、中立的空 ACL 路径、ACL/限流自动摘要与稳定 ID。NewACL / ACL.Evaluate / ACLRule / ACLGrant / ACLDecision，兼容旧开发规则。Gateway 保持纯 L7。
