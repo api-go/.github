@@ -181,7 +181,8 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 极简的服务发现与负载均衡调用。
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthPath`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.56
+### go/service v1.5.57
+- **已发布 v1.5.57**：`WebServer.SetDiscoverHealthEnabled` 按实例控制 Discover 健康接口的自动挂载，默认启用。Redis 依赖更新至 v1.5.26。
 - **已发布 / Released v1.5.56**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Logging**: `ServiceConfig.CompactProxyLog` (default false), `ProxyLog`; service.Start/starter.Start expose embedded log/logv. Static and business RequestLog remain enabled.
 - **v1.5.22**: asynchronous Discover startup/cleanup integration; registration readiness is separate from worker startup. Development uses explicit Discover/Redis replacements; released and downstream upgraded.
@@ -198,7 +199,8 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 核心微服务框架。
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.30
+### go/gateway v1.5.31
+- **已发布 v1.5.31**：通过 `Config.HealthHostID` 在指定的已发布 Host 启用本机 `GET /healthz`，复用现有 Host ACL 和限流。其他 Host 沿用上游路由，Gateway 的 `/_discover/health` 返回 404。
 - **已发布 v1.5.30**：管理台新建 Host 默认 `GET /healthz`、期望 HTTP 200。手动测试遇到 404 时可试探并显式采用首页，定时检查使用已发布路径。监控任务失败时记录原因和可定位的 Host。
 - **已发布 / Released v1.5.29**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Host 回收站**：删除保留完整草稿/发布/历史与加密凭据；恢复原发布配置并保留独立草稿，冲突拒绝、修订号递增；仅回收站可永久删除。复用共享状态 CAS、同步、重启/灾后恢复、脱敏与按 Host 授权 API。
@@ -215,7 +217,7 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - **监控**：已发布代理 Host 默认启动、逐域名、每 60 秒检查，默认 2xx/3xx 通过。周期矩阵展示次数、平均耗时、失败数和一份代表性响应，最近失败优先，旧数据缺失明确标注。每 Host 单 Hash 最多 30 日桶、24 小时桶、10 报警状态槽；应用日期日志默认保留 30 天。
 - **报警**：加密钉钉/企微/飞书通道、API 原生签名、连续失败阈值、重复提醒、勿扰和独立 HTTP 低代码，提供钉钉示例；签名与回执通过本地接收端验证，真实 OA 投递需按环境验证。
 - **通知与 WebSocket**：Redis 订阅随生命周期启停；普通请求保持 HTTP/2/H2C，WebSocket 支持 H2 协商及 H1 回退并保留握手响应。
-- **依赖**：正式 Service v1.5.52、Discover v1.5.21、HTTP v1.5.16、API v1.5.21、JS v1.5.17，无本地 replace。
+- **依赖**：正式 Service v1.5.57、Discover v1.5.24、HTTP v1.5.19、API v1.5.24、JS v1.5.20，无本地 replace。
 - **库**：`github.com/api-go/gateway/core`；既有证书、限流、密码与配置接口继续支持，根目录保留 CLI。完整 API：[中文](https://github.com/api-go/gateway/blob/main/README.md)、[English](https://github.com/api-go/gateway/blob/main/README.en.md)。
 - **API**: `NewGatewayApp`, `GatewayApp.Start`, `GatewayApp.Stop`, `GatewayApp.Reload`, `GatewayApp.Status`, `NewManager`, `Manager.AdminHandler`, `Manager.SaveDraft`, `Manager.Publish`, `Manager.Rollback`, `Manager.Delete`, `Manager.Trash`, `Manager.Restore`, `Manager.Purge`, `DeletedHost`, `Manager.CheckHost`, `Manager.TestUpstream`, `Manager.RegistryServices`, `ReadRegistryServices`, `Manager.MonitorStatuses`, `Manager.MonitorHistory`, `Manager.MonitorMatrix`, `Manager.MonitorTick`, `Manager.RunMonitorCheck`, `Manager.SendAlert`, `Manager.SyncAffinity`, `Manager.AffinityStatus`, `AffinityConfig`, `AffinityRule`, `AffinityMapping`, `PruneGatewayLogs`
 
