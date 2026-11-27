@@ -170,20 +170,21 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 - Fixed CHAR/BPCHAR string results remove right storage padding; leading whitespace and VARCHAR/TEXT trailing spaces remain unchanged.
 - PostgreSQL schema reconciliation: reconcile generated ordinary/unique indexes atomically, including hashed long names; preserve constraint-backed and externally named indexes. No public API change.
 
-### go/discover v1.5.24
+### go/discover v1.5.25
+- **Released v1.5.25**: removed the fixed Discover health route across the SDKs. Applications can explicitly mount the health handler on their chosen route. Redis dependency updated to v1.5.26.
 - **已发布 / Released v1.5.24**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **v1.5.21**：Go 及 Python/Node.js/Java/Ruby/常驻 PHP 异步启动恢复任务；Start 表示任务启动，IsRegistered/isRegistered 单独表示注册状态；周期快照补偿通知丢失，默认服务端健康未注册时 503。调用失败只影响本地评分，不删除全局注册。使用显式本地 Redis replace，已发布并升级下游。
 - **AES-GCM compatibility**: Released dependencies select crypto v1.5.9; shared symmetric decryption accepts embedded random IVs and legacy configured IVs. Existing public APIs remain unchanged.
 - **External context**: `PrepareExternalRequest` explicitly prepares native ingress with HTTP policy. Normalized browser context is relayed separately from RPC destinations, credentials and TLS; raw legacy context is not trusted evidence. No default Origin relay.
 - **WebSocket**: Caller.Open/OpenContext returns connection, response, node and error; Caller.WebSocketClient injects TLS/dialer settings. Business handshake rejections do not retry or evict nodes; transient failures retain failover. Redis subscription/reset lock inversion removed.
-- **SDK**: native Go, Java, Python, Node.js/TypeScript, resident PHP/FPM and Ruby sources released with the tag; no package-registry uploads. Unified headers/X-App-* relay, consecutive failure reset; extensible GET /_discover/health defaults to 200/OK.
+- **SDK**: native Go, Java, Python, Node.js/TypeScript, resident PHP/FPM and Ruby sources released with the tag; no package-registry uploads. Unified headers/X-App-* relay, consecutive failure reset.
 
 - **Lifecycle**: per-run heartbeat stop/done channels, serialized Start/Stop, captured registration context, repeatable multi-waiter Wait.
 Service discovery and load balancing.
-- **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthPath`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
+- **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.57
-- **Released v1.5.57**: `WebServer.SetDiscoverHealthEnabled` controls automatic Discover health handling per server. The handler is enabled by default. Redis dependency updated to v1.5.26.
+### go/service v1.5.58
+- **Released v1.5.58**: removed the automatic Discover health route and its per-server switch. Applications register their own health routes. Uses Discover v1.5.25 and Redis v1.5.26.
 - **已发布 / Released v1.5.56**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Logging**: `ServiceConfig.CompactProxyLog` (default false), `ProxyLog`; service.Start/starter.Start expose embedded log/logv. Static and business RequestLog remain enabled.
 - **v1.5.22**: asynchronous Discover startup/cleanup integration; registration readiness is separate from worker startup. Development uses explicit Discover/Redis replacements; released and downstream upgraded.
@@ -195,14 +196,15 @@ Service discovery and load balancing.
 **WebSocket**: Discover WebSocket proxy preserves handshake cookies and rejection responses.
 - **WebSocket**: authenticated WebSocket proxy supports negotiated H2 and dedicated H1 fallback connections while ordinary HTTP/2 / H2C calls retain their transport.
 - Proxy preserves upstream status before body, Location, multiple Set-Cookie headers and the public Host.
-- **Discover integration**: automatic health endpoint and ingress metadata preparation after trusted IP resolution, with unified source headers.
+- **Discover integration**: ingress metadata preparation after trusted IP resolution, with unified source headers.
 
 Core microservice framework.
 - **Static boundary**: native Static anchors URL suffixes to the registered filesystem root, including encoded traversal paths.
 - **Ingress**: `Handler`, `SetRequestGate`, `SetClientIPPolicy`, `RelayClientIP`, `PrepareHostPolicy`, `ReplaceHostPolicies`, `SetCertificateProvider`; request-pinned managed policies and explicit proxy CIDR trust. Legacy internal relay remains the default.
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.31
+### go/gateway v1.5.32
+- **Released v1.5.32**: on first save, the admin editor probes `/healthz` for new Hosts using default proxy monitoring. It adopts `/` only after every target returns 404 and the root probe passes everywhere.
 - **Released v1.5.31**: `Config.HealthHostID` enables the local `GET /healthz` on the selected published Host, behind its existing ACL and rate limits. Other Hosts keep their upstream routes. Gateway returns 404 on `/_discover/health`.
 - **Released v1.5.30**: new Hosts in the admin UI default to `GET /healthz` with HTTP 200. Manual testing offers an explicit root fallback on HTTP 404; scheduled checks use the published path. Monitor task failures log the cause and Host when available.
 - **已发布 / Released v1.5.29**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
@@ -220,7 +222,7 @@ High-performance, event-driven dynamic API gateway.
 - **Monitoring**: published proxy Hosts start automatically, all domains by default, every 60 seconds; HTTP 2xx/3xx accepted unless configured otherwise. Matrix periods contain counts, average latency, failures and one bounded representative response, preferring the latest failure. Old missing details are explicit. One Hash per Host retains at most 30 daily fields, 24 hourly fields and 10 recent alert-state slots. Dated application logs default to 30 days.
 - **Alerts**: encrypted DingTalk/WeCom/Feishu channels, native signatures through API, failure thresholds, repeat reminders, quiet hours and standalone HTTP low-code with a DingTalk example. Real OA delivery remains environment-specific; signing/receipts use local receiver tests.
 - **Notifications and WebSocket**: Redis subscriptions follow application lifecycle; normal requests retain HTTP/2/H2C; WebSocket supports negotiated H2 and H1 fallback with preserved handshake responses.
-- **Dependencies**: released Service v1.5.57, Discover v1.5.24, HTTP v1.5.19, API v1.5.24 and JS v1.5.20. No local replacements.
+- **Dependencies**: released Service v1.5.58, Discover v1.5.25, HTTP v1.5.19, API v1.5.24 and JS v1.5.20. No local replacements.
 - **Library**: `github.com/api-go/gateway/core`; existing certificate, quota, password and configuration APIs remain supported; CLI stays at module root. Full API reference: [中文](https://github.com/api-go/gateway/blob/main/README.md), [English](https://github.com/api-go/gateway/blob/main/README.en.md).
 - **API**: `NewGatewayApp`, `GatewayApp.Start`, `GatewayApp.Stop`, `GatewayApp.Reload`, `GatewayApp.Status`, `NewManager`, `Manager.AdminHandler`, `Manager.SaveDraft`, `Manager.Publish`, `Manager.Rollback`, `Manager.Delete`, `Manager.Trash`, `Manager.Restore`, `Manager.Purge`, `DeletedHost`, `Manager.CheckHost`, `Manager.TestUpstream`, `Manager.RegistryServices`, `ReadRegistryServices`, `Manager.MonitorStatuses`, `Manager.MonitorHistory`, `Manager.MonitorMatrix`, `Manager.MonitorTick`, `Manager.RunMonitorCheck`, `Manager.SendAlert`, `Manager.SyncAffinity`, `Manager.AffinityStatus`, `AffinityConfig`, `AffinityRule`, `AffinityMapping`, `PruneGatewayLogs`
 
