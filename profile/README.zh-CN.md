@@ -201,7 +201,8 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
 ### go/gateway v1.5.34
-- **已发布 v1.5.34**：支持按 Host 查询监控、完整 Bearer 管理、修改密钥权限和范围、复制加密密钥。后台使用 Hash 恢复页面及 Key、证书弹窗。
+- **已发布 v1.5.34**：修复本地监控同毫秒写入的近期记录排序与连续失败计数。
+- **已发布 v1.5.33**：支持按 Host 查询监控、完整 Bearer 管理、修改密钥权限和范围、复制加密密钥。后台使用 Hash 恢复页面及 Key、证书弹窗。
 - **已发布 v1.5.32**：管理台首次保存使用默认代理监控的新 Host 时先探测 `/healthz`。仅当所有目标均返回 404 且首页探测均通过时，自动采用 `/`。
 - **已发布 v1.5.31**：通过 `Config.HealthHostID` 在指定的已发布 Host 启用本机 `GET /healthz`，复用现有 Host ACL 和限流。其他 Host 沿用上游路由，Gateway 的 `/_discover/health` 返回 404。
 - **已发布 v1.5.30**：管理台新建 Host 默认 `GET /healthz`、期望 HTTP 200。手动测试遇到 404 时可试探并显式采用首页，定时检查使用已发布路径。监控任务失败时记录原因和可定位的 Host。

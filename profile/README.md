@@ -204,7 +204,8 @@ Core microservice framework.
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
 ### go/gateway v1.5.34
-- **Released v1.5.34**: Host-scoped monitoring, full Bearer administration, editable key permissions and Host scope, and copying of encrypted keys. Dashboard navigation and Key/certificate dialogs restore from the URL hash.
+- **Released v1.5.34**: Local monitoring history keeps recent samples ordered when probes complete in the same millisecond.
+- **Released v1.5.33**: Host-scoped monitoring, full Bearer administration, editable key permissions and Host scope, and copying of encrypted keys. Dashboard navigation and Key/certificate dialogs restore from the URL hash.
 - **Released v1.5.32**: on first save, the admin editor probes `/healthz` for new Hosts using default proxy monitoring. It adopts `/` only after every target returns 404 and the root probe passes everywhere.
 - **Released v1.5.31**: `Config.HealthHostID` enables the local `GET /healthz` on the selected published Host, behind its existing ACL and rate limits. Other Hosts keep their upstream routes. Gateway returns 404 on `/_discover/health`.
 - **Released v1.5.30**: new Hosts in the admin UI default to `GET /healthz` with HTTP 200. Manual testing offers an explicit root fallback on HTTP 404; scheduled checks use the published path. Monitor task failures log the cause and Host when available.
