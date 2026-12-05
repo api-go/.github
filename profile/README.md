@@ -98,7 +98,7 @@ AI-friendly file watching.
 - **API**: `Start`, `EasyStart`, `Watcher`
 - **CLI**: `watch` — 文件变更时执行命令，支持 `-go`/`-web`/`-js`/`-py` 预设
 
-### go/keys v1.5.14
+### go/keys v1.5.15
 - **Released v1.5.14**: Hidden terminal input and byte-preserving pipelines for CLI encryption and decryption. Named keys can use the agent without prompting.
 - **已发布 / Released v1.5.13**: Go self-contained export; CLI help before authentication, --non-interactive, strict decryption and nonzero failures; LoadPasswordStrict.
 - **v1.5.11**: AES-GCM keystore/password/CLI/REPL writes use embedded random IVs, retaining legacy reads and export callbacks. CBC/SM4 formats unchanged. Release validation uses published crypto v1.5.9 and crypto-sm v1.5.8, without replacements. Upgrade receivers before enabling new writers.
@@ -183,7 +183,7 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 Service discovery and load balancing.
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.59
+### go/service v1.5.60
 - **v1.5.59**: Downstream call tokens and AccessTokens keys accept confAES ciphertext and fall back to the original value if decryption fails.
 - **Released v1.5.58**: removed the automatic Discover health route and its per-server switch. Applications register their own health routes. Uses Discover v1.5.25 and Redis v1.5.26.
 - **已发布 / Released v1.5.56**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.

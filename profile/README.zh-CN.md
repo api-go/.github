@@ -97,7 +97,7 @@
 高性能、AI 友好的文件变动监听。
 - **API**: `Start`, `EasyStart`, `Watcher`
 
-### go/keys v1.5.14
+### go/keys v1.5.15
 - **已发布 v1.5.14**：CLI 加解密支持终端隐藏输入和按字节保真的管道，命名密钥可使用代理免输主密码。
 - **已发布 / Released v1.5.13**: Go 自包含导出；CLI 认证前帮助、--non-interactive、严格解密和非零失败退出；新增 LoadPasswordStrict。
 - **v1.5.11**: AES-GCM 密钥文件、密码文件、CLI/REPL 写入随机 IV 新格式，兼容旧读取和导出回调；CBC/SM4 不变。使用正式 crypto v1.5.9、crypto-sm v1.5.8 验证，无 replace；须先升级接收端。
@@ -182,7 +182,7 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 极简的服务发现与负载均衡调用。
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.59
+### go/service v1.5.60
 - **v1.5.59**：服务调用 Token 和 AccessTokens 支持 confAES 密文，解密失败兼容原文。
 - **已发布 v1.5.58**：移除自动挂载的 Discover 健康路由和实例开关，应用通过常规路由提供自己的探针。依赖 Discover v1.5.25 和 Redis v1.5.26。
 - **已发布 / Released v1.5.56**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
