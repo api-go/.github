@@ -108,7 +108,8 @@ Secret management and cross-language encryption tool.
 - **Exports and storage**: preserve 12–16 byte IVs in all five languages; Go directly sets default AES (register observers during package variable initialization). Strict keystore authentication, confined paths, exclusive key creation and Unix 0600 secret files.
 - **Library additions**: `RemoveKeystore`, `KeySet.SourceFingerprint`, `OpenMemoryKeySet`. Windows agent/library cross-compile; the CLI remains blocked by shell v1.5.8 platform isolation.
 
-### go/log v1.5.21
+### go/log v1.5.22
+- **Released v1.5.22**: Compressed archive collection, daily indexing, live Tail, call topology and index rebuilds.
 - **已发布 / Released v1.5.21**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Query API**: `QueryOptions`, `LogPath`, `DefaultConfig`, `Query`, `QueryFile`, `FormatStream`, `FormatArchiveStream`, `RunCommand`, `FileWriter.Err`, `Config.NoCompress`.
 Meta-driven asynchronous logging.
@@ -170,7 +171,8 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 - Fixed CHAR/BPCHAR string results remove right storage padding; leading whitespace and VARCHAR/TEXT trailing spaces remain unchanged.
 - PostgreSQL schema reconciliation: reconcile generated ordinary/unique indexes atomically, including hashed long names; preserve constraint-backed and externally named indexes. No public API change.
 
-### go/discover v1.5.25
+### go/discover v1.5.26
+- **Released v1.5.26**: Unified request IDs and call logs. `SetRequestIDMaker` reuses the framework ID generator.
 - **Released v1.5.25**: removed the fixed Discover health route across the SDKs. Applications can explicitly mount the health handler on their chosen route. Redis dependency updated to v1.5.26.
 - **已发布 / Released v1.5.24**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **v1.5.21**：Go 及 Python/Node.js/Java/Ruby/常驻 PHP 异步启动恢复任务；Start 表示任务启动，IsRegistered/isRegistered 单独表示注册状态；周期快照补偿通知丢失，默认服务端健康未注册时 503。调用失败只影响本地评分，不删除全局注册。使用显式本地 Redis replace，已发布并升级下游。
@@ -183,7 +185,8 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 Service discovery and load balancing.
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.60
+### go/service v1.5.61
+- **Released v1.5.61**: Optional archive collection via `LOG_COLLECTOR_URL` and `LOG_COLLECTOR_TOKEN`. Shares the request ID generator with Discover.
 - **v1.5.59**: Downstream call tokens and AccessTokens keys accept confAES ciphertext and fall back to the original value if decryption fails.
 - **Released v1.5.58**: removed the automatic Discover health route and its per-server switch. Applications register their own health routes. Uses Discover v1.5.25 and Redis v1.5.26.
 - **已发布 / Released v1.5.56**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
@@ -204,7 +207,8 @@ Core microservice framework.
 - **Ingress**: `Handler`, `SetRequestGate`, `SetClientIPPolicy`, `RelayClientIP`, `PrepareHostPolicy`, `ReplaceHostPolicies`, `SetCertificateProvider`; request-pinned managed policies and explicit proxy CIDR trust. Legacy internal relay remains the default.
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.34
+### go/gateway v1.5.35
+- **Released v1.5.35**: SSH-managed Docker deployments, artifact replication, rolling releases, application logs and call topology.
 - **Released v1.5.34**: Local monitoring history keeps recent samples ordered when probes complete in the same millisecond.
 - **Released v1.5.33**: Host-scoped monitoring, full Bearer administration, editable key permissions and Host scope, and copying of encrypted keys. Dashboard navigation and Key/certificate dialogs restore from the URL hash.
 - **Released v1.5.32**: on first save, the admin editor probes `/healthz` for new Hosts using default proxy monitoring. It adopts `/` only after every target returns 404 and the root probe passes everywhere.

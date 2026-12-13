@@ -107,7 +107,8 @@
 - **导出与存储**：五种语言保留 12～16 字节 IV；Go 直接设置默认 AES（观察者需在包变量初始化时注册）。严格密钥认证、目录边界约束、独占创建及 Unix 0600 敏感文件权限。
 - **新增 Library API**：`RemoveKeystore`、`KeySet.SourceFingerprint`、`OpenMemoryKeySet`。Windows 代理和库可交叉编译，CLI 仍受 shell v1.5.8 平台隔离问题阻塞。
 
-### go/log v1.5.21
+### go/log v1.5.22
+- **已发布 v1.5.22**: 压缩归档收集、按日索引、实时 Tail、调用拓扑和索引重建。
 - **已发布 / Released v1.5.21**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Query API**: `QueryOptions`, `LogPath`, `DefaultConfig`, `Query`, `QueryFile`, `FormatStream`, `FormatArchiveStream`, `RunCommand`, `FileWriter.Err`, `Config.NoCompress`.
 高性能 Meta 驱动的异步脱敏日志。
@@ -170,7 +171,8 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - PostgreSQL Schema 同步：按原始生成命名（含长名称 hash）事务同步普通/唯一索引，保护约束支撑及外部命名索引；公开 API 不变。
 - 固定 CHAR/BPCHAR 查询字符串去除右侧存储补空格；前导空白、VARCHAR/TEXT 尾空格保留。
 
-### go/discover v1.5.25
+### go/discover v1.5.26
+- **已发布 v1.5.26**: 统一请求标识和调用日志。可用 `SetRequestIDMaker` 复用框架 ID 生成器。
 - **已发布 v1.5.25**：各 SDK 移除固定 Discover 健康路由。应用可自行选择路径并显式挂载健康处理器。Redis 依赖更新至 v1.5.26。
 - **已发布 / Released v1.5.24**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **v1.5.21**：Go 及 Python/Node.js/Java/Ruby/常驻 PHP 异步启动恢复任务；Start 表示任务启动，IsRegistered/isRegistered 单独表示注册状态；周期快照补偿通知丢失，默认服务端健康未注册时 503。调用失败只影响本地评分，不删除全局注册。使用显式本地 Redis replace，已发布并升级下游。
@@ -182,7 +184,8 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 极简的服务发现与负载均衡调用。
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.60
+### go/service v1.5.61
+- **已发布 v1.5.61**: 服务可通过 `LOG_COLLECTOR_URL` 和 `LOG_COLLECTOR_TOKEN` 启用归档收集，并与 Discover 共用请求 ID 生成器。
 - **v1.5.59**：服务调用 Token 和 AccessTokens 支持 confAES 密文，解密失败兼容原文。
 - **已发布 v1.5.58**：移除自动挂载的 Discover 健康路由和实例开关，应用通过常规路由提供自己的探针。依赖 Discover v1.5.25 和 Redis v1.5.26。
 - **已发布 / Released v1.5.56**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
@@ -201,7 +204,8 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 核心微服务框架。
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.34
+### go/gateway v1.5.35
+- **已发布 v1.5.35**: 通过 SSH 纳管 Docker 应用，支持制品同步、滚动发布、应用日志和调用拓扑。
 - **已发布 v1.5.34**：修复本地监控同毫秒写入的近期记录排序与连续失败计数。
 - **已发布 v1.5.33**：支持按 Host 查询监控、完整 Bearer 管理、修改密钥权限和范围、复制加密密钥。后台使用 Hash 恢复页面及 Key、证书弹窗。
 - **已发布 v1.5.32**：管理台首次保存使用默认代理监控的新 Host 时先探测 `/healthz`。仅当所有目标均返回 404 且首页探测均通过时，自动采用 `/`。
