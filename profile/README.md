@@ -47,7 +47,8 @@ Named-function validation uses parsed syntax, preserving matching text in litera
 Lightweight low-code engine based on goja with automatic bridging and safe mode.
 - **API**: `Define`, `Call`, `CallContext`, `Doc`, `CheckVersion`, `FuncList`, `NewPool`, `Start`, `Stop`, `Status`
 
-### go/shell v1.5.9
+### go/shell v1.5.10
+- Windows process support and Unix process-group isolation.
 Terminal styling and command execution.
 - **API**: `Run`, `RunCommand`, `Start`, `InteractiveRun`, `Pipeline`, `PipelineCommands`, `Style`, `StripANSI`, `Red`, `Green`, `Blue`, `Yellow`
 
@@ -145,7 +146,8 @@ Redis client with Pub/Sub.
 - **API**: `GetRedis`, `NewRedis`, `Do`, `Subscribe`, `PUBLISH`, `NewIDMaker`, `SetConfig`, `SetConfigIfAbsent`, `ZRangeByScore`
 - **ID restart handling**: named pool replacement discards cached reservations before allocation; retaining business data requires retained Redis counters.
 
-### go/starter v1.5.17
+### go/starter v1.5.18
+- Windows process and signal support.
 - **已发布 / Released v1.5.17**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Built-in commands**: `log` (default -tail 100 -f) and `logv`; dispatched before lifecycle startup, custom AddCommand can override.
 - **AES-GCM compatibility**: Released dependencies select crypto v1.5.9; shared symmetric decryption accepts embedded random IVs and legacy configured IVs. Existing public APIs remain unchanged.

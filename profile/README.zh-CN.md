@@ -47,7 +47,8 @@
 基于 goja 的轻量级低代码引擎，支持自动桥接与安全模式。
 - **API**: `Define`, `Call`, `CallContext`, `Doc`, `CheckVersion`, `FuncList`, `NewPool`, `Start`, `Stop`, `Status`
 
-### go/shell v1.5.9
+### go/shell v1.5.10
+- 支持 Windows 进程操作并隔离 Unix 进程组调用。
 终端样式美化与命令链管道执行。
 - **API**: `Run`, `RunCommand`, `Start`, `InteractiveRun`, `Pipeline`, `PipelineCommands`, `Style`, `StripANSI`, `Red`, `Green`, `Blue`, `Yellow`
 
@@ -144,7 +145,8 @@
 - **API**: `GetRedis`, `NewRedis`, `Do`, `Subscribe`, `PUBLISH`, `NewIDMaker`, `SetConfig`, `SetConfigIfAbsent`, `ZRangeByScore`
 - **ID 重建边界**: 命名连接池替换后丢弃旧预留序号；业务数据保留时，Redis ID 计数器也必须保留。
 
-### go/starter v1.5.17
+### go/starter v1.5.18
+- 适配 Windows 进程和信号操作。
 - **已发布 / Released v1.5.17**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Built-in commands**: `log` (default -tail 100 -f) and `logv`; dispatched before lifecycle startup, custom AddCommand can override.
 - **AES-GCM 兼容性**：正式依赖选中 crypto v1.5.9，共享对称解密支持随机 IV 新格式和原固定 IV 格式，原公开 API 不变。
