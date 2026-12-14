@@ -173,7 +173,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - PostgreSQL Schema 同步：按原始生成命名（含长名称 hash）事务同步普通/唯一索引，保护约束支撑及外部命名索引；公开 API 不变。
 - 固定 CHAR/BPCHAR 查询字符串去除右侧存储补空格；前导空白、VARCHAR/TEXT 尾空格保留。
 
-### go/discover v1.5.26
+### go/discover v1.5.27
+
+- **已发布 v1.5.27**：Go 在 Start 返回前应用调用凭据并批量尝试读取 Redis 节点快照。目标本地无节点时共享有界查询。应用须等待 Start 返回后再调用。
 - **已发布 v1.5.26**: 统一请求标识和调用日志。可用 `SetRequestIDMaker` 复用框架 ID 生成器。
 - **已发布 v1.5.25**：各 SDK 移除固定 Discover 健康路由。应用可自行选择路径并显式挂载健康处理器。Redis 依赖更新至 v1.5.26。
 - **已发布 / Released v1.5.24**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.

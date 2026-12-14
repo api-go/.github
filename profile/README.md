@@ -173,7 +173,9 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 - Fixed CHAR/BPCHAR string results remove right storage padding; leading whitespace and VARCHAR/TEXT trailing spaces remain unchanged.
 - PostgreSQL schema reconciliation: reconcile generated ordinary/unique indexes atomically, including hashed long names; preserve constraint-backed and externally named indexes. No public API change.
 
-### go/discover v1.5.26
+### go/discover v1.5.27
+
+- **Released v1.5.27**: Go applies caller credentials before startup returns, attempts a batched Redis node snapshot, and shares bounded lookups for targets with no local nodes. Callers should wait for Start to return.
 - **Released v1.5.26**: Unified request IDs and call logs. `SetRequestIDMaker` reuses the framework ID generator.
 - **Released v1.5.25**: removed the fixed Discover health route across the SDKs. Applications can explicitly mount the health handler on their chosen route. Redis dependency updated to v1.5.26.
 - **已发布 / Released v1.5.24**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
