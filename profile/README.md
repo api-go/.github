@@ -217,7 +217,9 @@ Core microservice framework.
 - **Ingress**: `Handler`, `SetRequestGate`, `SetClientIPPolicy`, `RelayClientIP`, `PrepareHostPolicy`, `ReplaceHostPolicies`, `SetCertificateProvider`; request-pinned managed policies and explicit proxy CIDR trust. Legacy internal relay remains the default.
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.37
+### go/gateway v1.5.38
+
+- **Released v1.5.38**: Preserves artifact file modification times during ZIP assembly and rolling deployments.
 
 - **Released v1.5.37**: Services topology SSE with a five-second HTTP fallback and actionable alert details. Uses Log v1.5.23.
 

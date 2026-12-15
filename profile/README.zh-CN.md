@@ -214,7 +214,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 核心微服务框架。
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.37
+### go/gateway v1.5.38
+
+- **已发布 v1.5.38**：ZIP 制品组装和滚动发布保留文件修改时间。
 
 - **已发布 v1.5.37**：服务拓扑 SSE 支持 5 秒 HTTP 回退，服务角标可查看并定位告警。依赖 Log v1.5.23。
 
