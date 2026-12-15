@@ -98,7 +98,9 @@
 高性能、AI 友好的文件变动监听。
 - **API**: `Start`, `EasyStart`, `Watcher`
 
-### go/keys v1.5.15
+### go/keys v1.5.16
+
+- **已发布 v1.5.16**：依赖 Service v1.5.62 和 Shell v1.5.10。
 - **已发布 v1.5.14**：CLI 加解密支持终端隐藏输入和按字节保真的管道，命名密钥可使用代理免输主密码。
 - **已发布 / Released v1.5.13**: Go 自包含导出；CLI 认证前帮助、--non-interactive、严格解密和非零失败退出；新增 LoadPasswordStrict。
 - **v1.5.11**: AES-GCM 密钥文件、密码文件、CLI/REPL 写入随机 IV 新格式，兼容旧读取和导出回调；CBC/SM4 不变。使用正式 crypto v1.5.9、crypto-sm v1.5.8 验证，无 replace；须先升级接收端。
@@ -188,7 +190,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 极简的服务发现与负载均衡调用。
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.61
+### go/service v1.5.62
+
+- **已发布 v1.5.62**：依赖 Discover v1.5.27、Starter v1.5.18 和 Shell v1.5.10。
 - **已发布 v1.5.61**: 服务可通过 `LOG_COLLECTOR_URL` 和 `LOG_COLLECTOR_TOKEN` 启用归档收集，并与 Discover 共用请求 ID 生成器。
 - **v1.5.59**：服务调用 Token 和 AccessTokens 支持 confAES 密文，解密失败兼容原文。
 - **已发布 v1.5.58**：移除自动挂载的 Discover 健康路由和实例开关，应用通过常规路由提供自己的探针。依赖 Discover v1.5.25 和 Redis v1.5.26。
@@ -208,7 +212,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 核心微服务框架。
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.35
+### go/gateway v1.5.36
+
+- **已发布 v1.5.36**：依赖 Service v1.5.62 和 Discover v1.5.27。
 - **已发布 v1.5.35**: 通过 SSH 纳管 Docker 应用，支持制品同步、滚动发布、应用日志和调用拓扑。
 - **已发布 v1.5.34**：修复本地监控同毫秒写入的近期记录排序与连续失败计数。
 - **已发布 v1.5.33**：支持按 Host 查询监控、完整 Bearer 管理、修改密钥权限和范围、复制加密密钥。后台使用 Hash 恢复页面及 Key、证书弹窗。
@@ -230,7 +236,7 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - **监控**：已发布代理 Host 默认启动、逐域名、每 60 秒检查，默认 2xx/3xx 通过。周期矩阵展示次数、平均耗时、失败数和一份代表性响应，最近失败优先，旧数据缺失明确标注。每 Host 单 Hash 最多 30 日桶、24 小时桶、10 报警状态槽；应用日期日志默认保留 30 天。
 - **报警**：加密钉钉/企微/飞书通道、API 原生签名、连续失败阈值、重复提醒、勿扰和独立 HTTP 低代码，提供钉钉示例；签名与回执通过本地接收端验证，真实 OA 投递需按环境验证。
 - **通知与 WebSocket**：Redis 订阅随生命周期启停；普通请求保持 HTTP/2/H2C，WebSocket 支持 H2 协商及 H1 回退并保留握手响应。
-- **依赖**：正式 Service v1.5.58、Discover v1.5.25、HTTP v1.5.19、API v1.5.24、JS v1.5.20，无本地 replace。
+- **依赖**：正式 Service v1.5.62、Discover v1.5.27、HTTP v1.5.19、API v1.5.24、JS v1.5.20，无本地 replace。
 - **库**：`github.com/api-go/gateway/core`；既有证书、限流、密码与配置接口继续支持，根目录保留 CLI。完整 API：[中文](https://github.com/api-go/gateway/blob/main/README.md)、[English](https://github.com/api-go/gateway/blob/main/README.en.md)。
 - **API**: `NewGatewayApp`, `GatewayApp.Start`, `GatewayApp.Stop`, `GatewayApp.Reload`, `GatewayApp.Status`, `NewManager`, `Manager.AdminHandler`, `Manager.SaveDraft`, `Manager.Publish`, `Manager.Rollback`, `Manager.Delete`, `Manager.Trash`, `Manager.Restore`, `Manager.Purge`, `DeletedHost`, `Manager.CheckHost`, `Manager.TestUpstream`, `Manager.RegistryServices`, `ReadRegistryServices`, `Manager.MonitorStatuses`, `Manager.MonitorHistory`, `Manager.MonitorMatrix`, `Manager.MonitorTick`, `Manager.RunMonitorCheck`, `Manager.SendAlert`, `Manager.SyncAffinity`, `Manager.AffinityStatus`, `AffinityConfig`, `AffinityRule`, `AffinityMapping`, `PruneGatewayLogs`
 

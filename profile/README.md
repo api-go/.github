@@ -99,7 +99,9 @@ AI-friendly file watching.
 - **API**: `Start`, `EasyStart`, `Watcher`
 - **CLI**: `watch` — 文件变更时执行命令，支持 `-go`/`-web`/`-js`/`-py` 预设
 
-### go/keys v1.5.15
+### go/keys v1.5.16
+
+- **Released v1.5.16**: Uses Service v1.5.62 and Shell v1.5.10.
 - **Released v1.5.14**: Hidden terminal input and byte-preserving pipelines for CLI encryption and decryption. Named keys can use the agent without prompting.
 - **已发布 / Released v1.5.13**: Go self-contained export; CLI help before authentication, --non-interactive, strict decryption and nonzero failures; LoadPasswordStrict.
 - **v1.5.11**: AES-GCM keystore/password/CLI/REPL writes use embedded random IVs, retaining legacy reads and export callbacks. CBC/SM4 formats unchanged. Release validation uses published crypto v1.5.9 and crypto-sm v1.5.8, without replacements. Upgrade receivers before enabling new writers.
@@ -189,7 +191,9 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 Service discovery and load balancing.
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.61
+### go/service v1.5.62
+
+- **Released v1.5.62**: Uses Discover v1.5.27, Starter v1.5.18 and Shell v1.5.10.
 - **Released v1.5.61**: Optional archive collection via `LOG_COLLECTOR_URL` and `LOG_COLLECTOR_TOKEN`. Shares the request ID generator with Discover.
 - **v1.5.59**: Downstream call tokens and AccessTokens keys accept confAES ciphertext and fall back to the original value if decryption fails.
 - **Released v1.5.58**: removed the automatic Discover health route and its per-server switch. Applications register their own health routes. Uses Discover v1.5.25 and Redis v1.5.26.
@@ -211,7 +215,9 @@ Core microservice framework.
 - **Ingress**: `Handler`, `SetRequestGate`, `SetClientIPPolicy`, `RelayClientIP`, `PrepareHostPolicy`, `ReplaceHostPolicies`, `SetCertificateProvider`; request-pinned managed policies and explicit proxy CIDR trust. Legacy internal relay remains the default.
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.35
+### go/gateway v1.5.36
+
+- **Released v1.5.36**: Uses Service v1.5.62 and Discover v1.5.27.
 - **Released v1.5.35**: SSH-managed Docker deployments, artifact replication, rolling releases, application logs and call topology.
 - **Released v1.5.34**: Local monitoring history keeps recent samples ordered when probes complete in the same millisecond.
 - **Released v1.5.33**: Host-scoped monitoring, full Bearer administration, editable key permissions and Host scope, and copying of encrypted keys. Dashboard navigation and Key/certificate dialogs restore from the URL hash.
@@ -233,7 +239,7 @@ High-performance, event-driven dynamic API gateway.
 - **Monitoring**: published proxy Hosts start automatically, all domains by default, every 60 seconds; HTTP 2xx/3xx accepted unless configured otherwise. Matrix periods contain counts, average latency, failures and one bounded representative response, preferring the latest failure. Old missing details are explicit. One Hash per Host retains at most 30 daily fields, 24 hourly fields and 10 recent alert-state slots. Dated application logs default to 30 days.
 - **Alerts**: encrypted DingTalk/WeCom/Feishu channels, native signatures through API, failure thresholds, repeat reminders, quiet hours and standalone HTTP low-code with a DingTalk example. Real OA delivery remains environment-specific; signing/receipts use local receiver tests.
 - **Notifications and WebSocket**: Redis subscriptions follow application lifecycle; normal requests retain HTTP/2/H2C; WebSocket supports negotiated H2 and H1 fallback with preserved handshake responses.
-- **Dependencies**: released Service v1.5.58, Discover v1.5.25, HTTP v1.5.19, API v1.5.24 and JS v1.5.20. No local replacements.
+- **Dependencies**: released Service v1.5.62, Discover v1.5.27, HTTP v1.5.19, API v1.5.24 and JS v1.5.20. No local replacements.
 - **Library**: `github.com/api-go/gateway/core`; existing certificate, quota, password and configuration APIs remain supported; CLI stays at module root. Full API reference: [中文](https://github.com/api-go/gateway/blob/main/README.md), [English](https://github.com/api-go/gateway/blob/main/README.en.md).
 - **API**: `NewGatewayApp`, `GatewayApp.Start`, `GatewayApp.Stop`, `GatewayApp.Reload`, `GatewayApp.Status`, `NewManager`, `Manager.AdminHandler`, `Manager.SaveDraft`, `Manager.Publish`, `Manager.Rollback`, `Manager.Delete`, `Manager.Trash`, `Manager.Restore`, `Manager.Purge`, `DeletedHost`, `Manager.CheckHost`, `Manager.TestUpstream`, `Manager.RegistryServices`, `ReadRegistryServices`, `Manager.MonitorStatuses`, `Manager.MonitorHistory`, `Manager.MonitorMatrix`, `Manager.MonitorTick`, `Manager.RunMonitorCheck`, `Manager.SendAlert`, `Manager.SyncAffinity`, `Manager.AffinityStatus`, `AffinityConfig`, `AffinityRule`, `AffinityMapping`, `PruneGatewayLogs`
 
