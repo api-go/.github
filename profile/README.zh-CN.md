@@ -110,7 +110,9 @@
 - **导出与存储**：五种语言保留 12～16 字节 IV；Go 直接设置默认 AES（观察者需在包变量初始化时注册）。严格密钥认证、目录边界约束、独占创建及 Unix 0600 敏感文件权限。
 - **新增 Library API**：`RemoveKeystore`、`KeySet.SourceFingerprint`、`OpenMemoryKeySet`。Windows 代理和库可交叉编译，CLI 仍受 shell v1.5.8 平台隔离问题阻塞。
 
-### go/log v1.5.22
+### go/log v1.5.23
+
+- **已发布 v1.5.23**：增量统计调用拓扑及 `collector.Client.StreamTopology`。
 - **已发布 v1.5.22**: 压缩归档收集、按日索引、实时 Tail、调用拓扑和索引重建。
 - **已发布 / Released v1.5.21**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Query API**: `QueryOptions`, `LogPath`, `DefaultConfig`, `Query`, `QueryFile`, `FormatStream`, `FormatArchiveStream`, `RunCommand`, `FileWriter.Err`, `Config.NoCompress`.
@@ -212,7 +214,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 核心微服务框架。
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.36
+### go/gateway v1.5.37
+
+- **已发布 v1.5.37**：服务拓扑 SSE 支持 5 秒 HTTP 回退，服务角标可查看并定位告警。依赖 Log v1.5.23。
 
 - **已发布 v1.5.36**：依赖 Service v1.5.62 和 Discover v1.5.27。
 - **已发布 v1.5.35**: 通过 SSH 纳管 Docker 应用，支持制品同步、滚动发布、应用日志和调用拓扑。

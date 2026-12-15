@@ -111,7 +111,9 @@ Secret management and cross-language encryption tool.
 - **Exports and storage**: preserve 12–16 byte IVs in all five languages; Go directly sets default AES (register observers during package variable initialization). Strict keystore authentication, confined paths, exclusive key creation and Unix 0600 secret files.
 - **Library additions**: `RemoveKeystore`, `KeySet.SourceFingerprint`, `OpenMemoryKeySet`. Windows agent/library cross-compile; the CLI remains blocked by shell v1.5.8 platform isolation.
 
-### go/log v1.5.22
+### go/log v1.5.23
+
+- **Released v1.5.23**: Incremental call topology statistics and `collector.Client.StreamTopology`.
 - **Released v1.5.22**: Compressed archive collection, daily indexing, live Tail, call topology and index rebuilds.
 - **已发布 / Released v1.5.21**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Query API**: `QueryOptions`, `LogPath`, `DefaultConfig`, `Query`, `QueryFile`, `FormatStream`, `FormatArchiveStream`, `RunCommand`, `FileWriter.Err`, `Config.NoCompress`.
@@ -215,7 +217,9 @@ Core microservice framework.
 - **Ingress**: `Handler`, `SetRequestGate`, `SetClientIPPolicy`, `RelayClientIP`, `PrepareHostPolicy`, `ReplaceHostPolicies`, `SetCertificateProvider`; request-pinned managed policies and explicit proxy CIDR trust. Legacy internal relay remains the default.
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/gateway v1.5.36
+### go/gateway v1.5.37
+
+- **Released v1.5.37**: Services topology SSE with a five-second HTTP fallback and actionable alert details. Uses Log v1.5.23.
 
 - **Released v1.5.36**: Uses Service v1.5.62 and Discover v1.5.27.
 - **Released v1.5.35**: SSH-managed Docker deployments, artifact replication, rolling releases, application logs and call topology.
