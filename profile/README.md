@@ -217,10 +217,10 @@ Core microservice framework.
 - **Ingress**: `Handler`, `SetRequestGate`, `SetClientIPPolicy`, `RelayClientIP`, `PrepareHostPolicy`, `ReplaceHostPolicies`, `SetCertificateProvider`; request-pinned managed policies and explicit proxy CIDR trust. Legacy internal relay remains the default.
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/jump v0.0.1
+### go/jump v0.0.2
 
-- [jump](https://github.com/api-go/jump/releases/tag/v0.0.1) · SSH bastion with outbound node registration, on-demand tunnels, group access, delegated administration and session auditing.
-- **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`
+- [jump](https://github.com/api-go/jump/releases/tag/v0.0.2) · SSH bastion with outbound node registration, on-demand tunnels, group access, delegated administration command auditing, optional group-based terminal replay and vi/vim diffs.
+- **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
 ### go/gateway v1.5.38
 
