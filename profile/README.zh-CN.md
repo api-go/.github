@@ -214,6 +214,11 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 核心微服务框架。
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
+### go/jump v0.0.1
+
+- [jump](https://github.com/api-go/jump/releases/tag/v0.0.1) · SSH 跳板，支持节点主动注册、临时运维通道、分组授权、子账号管理和会话审计。
+- **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`
+
 ### go/gateway v1.5.38
 
 - **已发布 v1.5.38**：ZIP 制品组装和滚动发布保留文件修改时间。
