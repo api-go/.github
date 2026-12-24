@@ -222,7 +222,9 @@ Core microservice framework.
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH bastion with outbound node registration, background temporary tunnels, live session counts, group access, delegated administration, command auditing with grouped exec sessions, optional group-based terminal replay and vi/vim diffs.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.38
+### go/gateway v1.5.39
+
+- **Released v1.5.39**: Single-row navigation, independent panes, fixed monitoring headers, shared service checks for log-collector and timestamped alerts.
 
 - **Released v1.5.38**: Preserves artifact file modification times during ZIP assembly and rolling deployments.
 

@@ -219,7 +219,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH 跳板，支持节点主动注册、后台临时运维通道、实时会话统计、分组授权、子账号管理、命令审计与相近会话合并、按组可选的终端回放与 vi/vim 文件差异。
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.38
+### go/gateway v1.5.39
+
+- **已发布 v1.5.39**：管理台采用单行导航、独立滚动分栏与固定监控表头。log-collector 共用服务实例检查策略，报警显示事件时间。
 
 - **已发布 v1.5.38**：ZIP 制品组装和滚动发布保留文件修改时间。
 
