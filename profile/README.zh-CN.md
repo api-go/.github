@@ -194,6 +194,10 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 
 ### go/service v1.5.62
 
+- **未发布** ClientIP.Mode 可设为 secure。空白名单只用 TCP 对端，配置白名单后仅信任匹配的对端。默认模式继续按 Request-ID 续传。
+
+- **未发布** 在 Start 前调用 WebServer.EnableProxyProtocol(client, external) 可为 HTTP 和 TLS 监听启用可选的 PROXY Protocol v1/v2。默认不开启解析。开启后，只有 trusted 模式且 TCP 对端命中 ClientIPPolicy.TrustedProxies 才采纳 PROXY 地址。空策略消费协议头并保留原有 Request-ID 和 X-Real-IP 续传，无需白名单。两项入口策略由调用方维护，Service 重载配置时保留。
+
 - **已发布 v1.5.62**：依赖 Discover v1.5.27、Starter v1.5.18 和 Shell v1.5.10。
 - **已发布 v1.5.61**: 服务可通过 `LOG_COLLECTOR_URL` 和 `LOG_COLLECTOR_TOKEN` 启用归档收集，并与 Discover 共用请求 ID 生成器。
 - **v1.5.59**：服务调用 Token 和 AccessTokens 支持 confAES 密文，解密失败兼容原文。
@@ -220,6 +224,10 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
 ### go/gateway v1.5.39
+
+- **未发布** 应用部署支持 TCP 心跳，默认仍为 HTTP GET /healthz。
+
+- **未发布** 业务监听支持 PROXY Protocol v1/v2。仅信任 ClientIP.TrustedProxies 中的 TCP 对端，空名单忽略协议地址和客户端 IP 转发头。
 
 - **已发布 v1.5.39**：管理台采用单行导航、独立滚动分栏与固定监控表头。log-collector 共用服务实例检查策略，报警显示事件时间。
 

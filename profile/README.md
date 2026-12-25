@@ -195,6 +195,10 @@ Service discovery and load balancing.
 
 ### go/service v1.5.62
 
+- **Unreleased** ClientIP.Mode accepts secure. An empty allowlist uses the socket peer. Only listed peers may supply client IP headers. The default retains Request-ID relay.
+
+- **Unreleased** Call WebServer.EnableProxyProtocol(client, external) before Start to accept optional PROXY Protocol v1/v2 on HTTP and TLS listeners. Parsing is off by default. Only matching peers in trusted mode can supply a PROXY address. Empty policies consume the preamble and retain internal X-Real-IP relay with Request-ID, without an allowlist. The caller controls both ingress policies across service reloads.
+
 - **Released v1.5.62**: Uses Discover v1.5.27, Starter v1.5.18 and Shell v1.5.10.
 - **Released v1.5.61**: Optional archive collection via `LOG_COLLECTOR_URL` and `LOG_COLLECTOR_TOKEN`. Shares the request ID generator with Discover.
 - **v1.5.59**: Downstream call tokens and AccessTokens keys accept confAES ciphertext and fall back to the original value if decryption fails.
@@ -223,6 +227,10 @@ Core microservice framework.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
 ### go/gateway v1.5.39
+
+- **Unreleased** Deployments support TCP health checks and still default to HTTP GET /healthz.
+
+- **Unreleased** Business listeners accept PROXY Protocol v1/v2. Only TCP peers in ClientIP.TrustedProxies can supply a client address. An empty list ignores both the advertised address and client IP headers.
 
 - **Released v1.5.39**: Single-row navigation, independent panes, fixed monitoring headers, shared service checks for log-collector and timestamped alerts.
 
