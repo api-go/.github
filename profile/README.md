@@ -193,11 +193,11 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 Service discovery and load balancing.
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.62
+### go/service v1.5.63
 
-- **Unreleased** ClientIP.Mode accepts secure. An empty allowlist uses the socket peer. Only listed peers may supply client IP headers. The default retains Request-ID relay.
+- **Released v1.5.63** ClientIP.Mode accepts secure. An empty allowlist uses the socket peer. Only listed peers may supply client IP headers. The default retains Request-ID relay. Trusted HTTP peers use X-Real-IP first and fall back to X-Forwarded-For.
 
-- **Unreleased** Call WebServer.EnableProxyProtocol(client, external) before Start to accept optional PROXY Protocol v1/v2 on HTTP and TLS listeners. Parsing is off by default. Only matching peers in trusted mode can supply a PROXY address. Empty policies consume the preamble and retain internal X-Real-IP relay with Request-ID, without an allowlist. The caller controls both ingress policies across service reloads.
+- **Released v1.5.63** Call WebServer.EnableProxyProtocol(client, external) before Start to accept optional PROXY Protocol v1/v2 on HTTP and TLS listeners. Parsing is off by default. Only matching peers in trusted or secure mode can supply a PROXY address. Empty policies consume the preamble and retain internal X-Real-IP relay with Request-ID, without an allowlist. The caller controls both ingress policies across service reloads.
 
 - **Released v1.5.62**: Uses Discover v1.5.27, Starter v1.5.18 and Shell v1.5.10.
 - **Released v1.5.61**: Optional archive collection via `LOG_COLLECTOR_URL` and `LOG_COLLECTOR_TOKEN`. Shares the request ID generator with Discover.
@@ -226,11 +226,11 @@ Core microservice framework.
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH bastion with outbound node registration, background temporary tunnels, live session counts, group access, delegated administration, command auditing with grouped exec sessions, optional group-based terminal replay and vi/vim diffs.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.39
+### go/gateway v1.5.40
 
-- **Unreleased** Deployments support TCP health checks and still default to HTTP GET /healthz.
+- **Released v1.5.40** Deployments support TCP health checks and still default to HTTP GET /healthz. With healthProtocol set to tcp, bare PONG, non-JSON payloads and missing status pass. An explicit JSON status must be ok.
 
-- **Unreleased** Business listeners accept PROXY Protocol v1/v2. Only TCP peers in ClientIP.TrustedProxies can supply a client address. An empty list ignores both the advertised address and client IP headers.
+- **Released v1.5.40** Business listeners accept PROXY Protocol v1/v2. Only TCP peers in ClientIP.TrustedProxies can supply a client address. An empty list ignores both the advertised address and client IP headers.
 
 - **Released v1.5.39**: Single-row navigation, independent panes, fixed monitoring headers, shared service checks for log-collector and timestamped alerts.
 
