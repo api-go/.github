@@ -120,7 +120,8 @@
 - **API**: `Debug`, `Info`, `Warning`, `Error`, `As`, `New`, `NewLogger`, `SetDefaultConfig`, `SetDefaultName`, `Viewable`, `ToJSON`, `GetEntry`, `WithEntry`, `RegisterType`, `GetMeta`, `LoadMeta`, `SetMetaFilePath`, `Marshal`, `RegisterWriterMaker`, `AddStdLogFilter`, `SetStdLogOutput`, `GetDroppedLogs`, `WriterService.Start`, `WriterService.Stop`, `WriterService.Status`
 - **文件输出**：默认 `.gz` + `.dict` 实时压缩，NoCompress=true 保留旧 JSON 数组明文；空 SplitTag 使用固定文件，非空按标签分割。服务启停外同步刷新，运行中异步缓冲写入。
 
-### go/http v1.5.19
+### go/http v1.5.20
+- 默认 HTTP 客户端共享独立连接池，单目标最多保留 128 条空闲连接，总计 1024 条。
 - **已发布 / Released v1.5.19**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **External address**: `ExternalAddressPolicy`, `NewExternalAddressResolver`, `ExternalAddressResolver.Prepare`, `RequestExternalAddress`, `PreparedExternalAddress`, `ExternalAddress.IsHTTPS/SameOrigin/RelayHeaders`. Default controlled-service Request-ID relay; optional Mode direct/trusted and direct-peer CIDRs. Paired single-value forwarding headers, pinned snapshots and structured Origin checks; Forwarded is unsupported. Request-ID is relay context, not authentication.
 - **JS 请求契约**：JS GET/DELETE 保留结果对象并传播请求取消；DELETE Multipart 检查文件授权。
@@ -225,7 +226,8 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH 跳板，支持节点主动注册、后台临时运维通道、实时会话统计、分组授权、子账号管理、命令审计与相近会话合并、按组可选的终端回放与 vi/vim 文件差异。
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.41
+### go/gateway v1.5.42
+- 本机 H2C 节点仅在注册中心同为回环地址时自动发布回环地址。
 
 - 本机进程部署支持 ZIP 复用、监控与日志。URL 代理默认过滤内部治理头，可信规则可开启 discoverHeaders。
 
