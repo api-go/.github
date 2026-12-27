@@ -193,7 +193,9 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 Service discovery and load balancing.
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.63
+### go/service v1.5.64
+
+- SessionMode and DeviceMode default to off. URL rules opt in via ProxyRule.DiscoverHeaders. Named services retain automatic metadata relay.
 
 - **Released v1.5.63** ClientIP.Mode accepts secure. An empty allowlist uses the socket peer. Only listed peers may supply client IP headers. The default retains Request-ID relay. Trusted HTTP peers use X-Real-IP first and fall back to X-Forwarded-For.
 
@@ -226,7 +228,9 @@ Core microservice framework.
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH bastion with outbound node registration, background temporary tunnels, live session counts, group access, delegated administration, command auditing with grouped exec sessions, optional group-based terminal replay and vi/vim diffs.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.40
+### go/gateway v1.5.41
+
+- Local process deployments support ZIP reuse, monitoring and logs. URL rules opt in to internal metadata via discoverHeaders.
 
 - **Released v1.5.40** Deployments support TCP health checks and still default to HTTP GET /healthz. With healthProtocol set to tcp, bare PONG, non-JSON payloads and missing status pass. An explicit JSON status must be ok.
 

@@ -192,7 +192,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 极简的服务发现与负载均衡调用。
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.63
+### go/service v1.5.64
+
+- SessionMode 和 DeviceMode 默认 off。URL 代理按 ProxyRule.DiscoverHeaders 显式传递治理头，服务名自动传递。
 
 - **已发布 v1.5.63** ClientIP.Mode 可设为 secure。空白名单只用 TCP 对端，配置白名单后仅信任匹配的对端。默认模式继续按 Request-ID 续传。可信 HTTP 来源优先读取 X-Real-IP，缺失时回退到 X-Forwarded-For。
 
@@ -223,7 +225,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH 跳板，支持节点主动注册、后台临时运维通道、实时会话统计、分组授权、子账号管理、命令审计与相近会话合并、按组可选的终端回放与 vi/vim 文件差异。
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.40
+### go/gateway v1.5.41
+
+- 本机进程部署支持 ZIP 复用、监控与日志。URL 代理默认过滤内部治理头，可信规则可开启 discoverHeaders。
 
 - **已发布 v1.5.40** 应用部署支持 TCP 心跳，默认仍为 HTTP GET /healthz。设置 healthProtocol 为 tcp 后，纯 PONG、非 JSON 或无 status 的 PONG 均通过。JSON 含 status 时仅接受 ok。
 
