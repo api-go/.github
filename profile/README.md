@@ -178,7 +178,9 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 - Fixed CHAR/BPCHAR string results remove right storage padding; leading whitespace and VARCHAR/TEXT trailing spaces remain unchanged.
 - PostgreSQL schema reconciliation: reconcile generated ordinary/unique indexes atomically, including hashed long names; preserve constraint-backed and externally named indexes. No public API change.
 
-### go/discover v1.5.27
+### go/discover v1.5.28
+
+- **Released v1.5.28** Shared HTTP clients no longer store or replay upstream cookies. Pass Cookie explicitly for session continuity. Responses retain all Set-Cookie headers.
 
 - **Released v1.5.27**: Go applies caller credentials before startup returns, attempts a batched Redis node snapshot, and shares bounded lookups for targets with no local nodes. Callers should wait for Start to return.
 - **Released v1.5.26**: Unified request IDs and call logs. `SetRequestIDMaker` reuses the framework ID generator.
@@ -194,7 +196,9 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 Service discovery and load balancing.
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.64
+### go/service v1.5.65
+
+- **Released v1.5.65** HTTP proxies targeting a service name forward only the current request’s cookies and preserve separate Set-Cookie response headers.
 
 - SessionMode and DeviceMode default to off. URL rules opt in via ProxyRule.DiscoverHeaders. Named services retain automatic metadata relay.
 
@@ -229,7 +233,9 @@ Core microservice framework.
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH bastion with outbound node registration, background temporary tunnels, live session counts, group access, delegated administration, command auditing with grouped exec sessions, optional group-based terminal replay and vi/vim diffs.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.42
+### go/gateway v1.5.43
+
+- **Released v1.5.43** When proxying by application name over HTTP/1.1 or h2c, anonymous requests no longer inherit another user’s cookies. No route changes are required.
 - Local H2C peers advertise loopback addresses only with a local loopback registry.
 
 - Local process deployments support ZIP reuse, monitoring and logs. URL rules opt in to internal metadata via discoverHeaders.

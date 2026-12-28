@@ -178,7 +178,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - PostgreSQL Schema 同步：按原始生成命名（含长名称 hash）事务同步普通/唯一索引，保护约束支撑及外部命名索引；公开 API 不变。
 - 固定 CHAR/BPCHAR 查询字符串去除右侧存储补空格；前导空白、VARCHAR/TEXT 尾空格保留。
 
-### go/discover v1.5.27
+### go/discover v1.5.28
+
+- **已发布 v1.5.28** 共享 HTTP 客户端不再保存或重放上游 Cookie。需要延续会话的调用方须显式传入 Cookie，响应仍保留各条 Set-Cookie。
 
 - **已发布 v1.5.27**：Go 在 Start 返回前应用调用凭据并批量尝试读取 Redis 节点快照。目标本地无节点时共享有界查询。应用须等待 Start 返回后再调用。
 - **已发布 v1.5.26**: 统一请求标识和调用日志。可用 `SetRequestIDMaker` 复用框架 ID 生成器。
@@ -193,7 +195,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 极简的服务发现与负载均衡调用。
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.64
+### go/service v1.5.65
+
+- **已发布 v1.5.65** 按应用名代理 HTTP 请求时只转发当前请求的 Cookie，不沿用之前的响应 Cookie。多条 Set-Cookie 仍分别返回。
 
 - SessionMode 和 DeviceMode 默认 off。URL 代理按 ProxyRule.DiscoverHeaders 显式传递治理头，服务名自动传递。
 
@@ -226,7 +230,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH 跳板，支持节点主动注册、后台临时运维通道、实时会话统计、分组授权、子账号管理、命令审计与相近会话合并、按组可选的终端回放与 vi/vim 文件差异。
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.42
+### go/gateway v1.5.43
+
+- **已发布 v1.5.43** 按应用名转发 HTTP/1.1 和 h2c 请求时，匿名请求不会带上其他用户的 Cookie。无需修改路由配置。
 - 本机 H2C 节点仅在注册中心同为回环地址时自动发布回环地址。
 
 - 本机进程部署支持 ZIP 复用、监控与日志。URL 代理默认过滤内部治理头，可信规则可开启 discoverHeaders。
