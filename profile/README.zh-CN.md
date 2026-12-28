@@ -110,7 +110,9 @@
 - **导出与存储**：五种语言保留 12～16 字节 IV；Go 直接设置默认 AES（观察者需在包变量初始化时注册）。严格密钥认证、目录边界约束、独占创建及 Unix 0600 敏感文件权限。
 - **新增 Library API**：`RemoveKeystore`、`KeySet.SourceFingerprint`、`OpenMemoryKeySet`。Windows 代理和库可交叉编译，CLI 仍受 shell v1.5.8 平台隔离问题阻塞。
 
-### go/log v1.5.24
+### go/log v1.5.25
+
+- `collector.Client.LatestTopology(ctx, apps)` 按来源应用读取最近五分钟拓扑快照，启动后检查 `Partial` 判断窗口是否完整。
 
 - `collector.Client.CallTopology` 和 `StreamTopology` 通过 `CallEdge.Canceled` 单独统计取消。取消计入请求速率，不改变成功数、失败数或最后一次有效调用的健康状态。旧日志中的 `context canceled` 也能识别。旧快照仅保留取消结果时，健康状态为未知。
 
@@ -234,7 +236,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH 跳板，支持节点主动注册、后台临时运维通道、实时会话统计、分组授权、子账号管理、命令审计与相近会话合并、按组可选的终端回放与 vi/vim 文件差异。
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.44
+### go/gateway v1.5.45
+
+- 最少实例数设为 0 后保存发布，待实例停止后可删除服务。管理页按需读取卡片、节点、历史和编辑数据，通过 Log v1.5.25 读取拓扑快照。
 
 - 服务拓扑和列表中的红色数字可打开当前告警，查看探测失败原因、调用详情和错误日志。上次发布失败单独展示，可查看时间、节点、错误和版本历史，不计入实时告警。缺少独立探测时不借用同名服务的在线数判断失败发布的健康状态。调用统计中的 `canceled` 不改变线路健康。
 

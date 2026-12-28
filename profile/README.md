@@ -111,7 +111,9 @@ Secret management and cross-language encryption tool.
 - **Exports and storage**: preserve 12–16 byte IVs in all five languages; Go directly sets default AES (register observers during package variable initialization). Strict keystore authentication, confined paths, exclusive key creation and Unix 0600 secret files.
 - **Library additions**: `RemoveKeystore`, `KeySet.SourceFingerprint`, `OpenMemoryKeySet`. Windows agent/library cross-compile; the CLI remains blocked by shell v1.5.8 platform isolation.
 
-### go/log v1.5.24
+### go/log v1.5.25
+
+- Use `collector.Client.LatestTopology(ctx, apps)` for a five-minute snapshot scoped to source apps. Check `Partial` during warm-up.
 
 - `collector.Client.CallTopology` and `StreamTopology` report cancellations in `CallEdge.Canceled`. They count toward request rate and leave success, failure and health unchanged. Legacy `context canceled` records are recognized. Health is unknown if an old snapshot retains only a cancellation.
 
@@ -237,7 +239,9 @@ Core microservice framework.
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH bastion with outbound node registration, background temporary tunnels, live session counts, group access, delegated administration, command auditing with grouped exec sessions, optional group-based terminal replay and vi/vim diffs.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.44
+### go/gateway v1.5.45
+
+- Set the minimum to zero and publish to stop instances before deletion. The admin UI loads cards, nodes, history and editor data on demand and uses Log v1.5.25 for topology snapshots.
 
 - In the service graph and list, select a red count to inspect current probe failures, calls and error logs. The latest failed release has a separate history button with its time, nodes and error. It does not count as a live alert. A failed deployment without probe data does not inherit a shared service’s online count. The `canceled` count leaves call health unchanged.
 
