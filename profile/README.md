@@ -111,7 +111,9 @@ Secret management and cross-language encryption tool.
 - **Exports and storage**: preserve 12–16 byte IVs in all five languages; Go directly sets default AES (register observers during package variable initialization). Strict keystore authentication, confined paths, exclusive key creation and Unix 0600 secret files.
 - **Library additions**: `RemoveKeystore`, `KeySet.SourceFingerprint`, `OpenMemoryKeySet`. Windows agent/library cross-compile; the CLI remains blocked by shell v1.5.8 platform isolation.
 
-### go/log v1.5.23
+### go/log v1.5.24
+
+- `collector.Client.CallTopology` and `StreamTopology` report cancellations in `CallEdge.Canceled`. They count toward request rate and leave success, failure and health unchanged. Legacy `context canceled` records are recognized. Health is unknown if an old snapshot retains only a cancellation.
 
 - **Released v1.5.23**: Incremental call topology statistics and `collector.Client.StreamTopology`.
 - **Released v1.5.22**: Compressed archive collection, daily indexing, live Tail, call topology and index rebuilds.
@@ -178,7 +180,9 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 - Fixed CHAR/BPCHAR string results remove right storage padding; leading whitespace and VARCHAR/TEXT trailing spaces remain unchanged.
 - PostgreSQL schema reconciliation: reconcile generated ordinary/unique indexes atomically, including hashed long names; preserve constraint-backed and externally named indexes. No public API change.
 
-### go/discover v1.5.28
+### go/discover v1.5.29
+
+- `CallLog.Canceled` marks errors matching `context.Canceled` via `errors.Is`. Cancellations retain the trace ID and error at INFO. HTTP failures and timeouts remain at WARNING. Uses Log v1.5.24.
 
 - **Released v1.5.28** Shared HTTP clients no longer store or replay upstream cookies. Pass Cookie explicitly for session continuity. Responses retain all Set-Cookie headers.
 
@@ -233,7 +237,9 @@ Core microservice framework.
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH bastion with outbound node registration, background temporary tunnels, live session counts, group access, delegated administration, command auditing with grouped exec sessions, optional group-based terminal replay and vi/vim diffs.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.43
+### go/gateway v1.5.44
+
+- In the service graph and list, select a red count to inspect current probe failures, calls and error logs. The latest failed release has a separate history button with its time, nodes and error. It does not count as a live alert. A failed deployment without probe data does not inherit a shared service’s online count. The `canceled` count leaves call health unchanged.
 
 - **Released v1.5.43** When proxying by application name over HTTP/1.1 or h2c, anonymous requests no longer inherit another user’s cookies. No route changes are required.
 - Local H2C peers advertise loopback addresses only with a local loopback registry.
