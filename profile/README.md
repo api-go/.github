@@ -182,7 +182,9 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 - Fixed CHAR/BPCHAR string results remove right storage padding; leading whitespace and VARCHAR/TEXT trailing spaces remain unchanged.
 - PostgreSQL schema reconciliation: reconcile generated ordinary/unique indexes atomically, including hashed long names; preserve constraint-backed and externally named indexes. No public API change.
 
-### go/discover v1.5.29
+### go/discover v1.5.30
+
+- StartWithPorts and NodeInfo.Endpoint expose named ports per instance. UpdateCalls applies grants and revocations at runtime.
 
 - `CallLog.Canceled` marks errors matching `context.Canceled` via `errors.Is`. Cancellations retain the trace ID and error at INFO. HTTP failures and timeouts remain at WARNING. Uses Log v1.5.24.
 
@@ -202,7 +204,9 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 Service discovery and load balancing.
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.65
+### go/service v1.5.66
+
+- ListenTCP supports macOS socket activation. UpdateCalls and UpdateAccessTokenCallers replace live authorization snapshots.
 
 - **Released v1.5.65** HTTP proxies targeting a service name forward only the current request’s cookies and preserve separate Set-Cookie response headers.
 
@@ -239,7 +243,9 @@ Core microservice framework.
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH bastion with outbound node registration, background temporary tunnels, live session counts, group access, delegated administration, command auditing with grouped exec sessions, optional group-based terminal replay and vi/vim diffs.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.45
+### go/gateway v1.5.46
+
+- Host and forward proxy ACLs use the first matching rule, then a fallback action. NewACLWithDefault sets the fallback. Startup backs up legacy rules before migration. Supports opt-in HTTP and CONNECT forwarding, remote process supervision, socket activation and live call grants.
 
 - Set the minimum to zero and publish to stop instances before deletion. The admin UI loads cards, nodes, history and editor data on demand and uses Log v1.5.25 for topology snapshots.
 
@@ -269,7 +275,6 @@ Core microservice framework.
 - **Released v1.5.30**: new Hosts in the admin UI default to `GET /healthz` with HTTP 200. Manual testing offers an explicit root fallback on HTTP 404; scheduled checks use the published path. Monitor task failures log the cause and Host when available.
 - **已发布 / Released v1.5.29**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Host trash**: Delete moves complete records into shared persistent trash; restore reactivates the original publication while preserving drafts, with conflict checks and monotonic revisions. Purge only accepts trashed records. Redacted listings, encrypted credentials, CAS convergence, restart/recovery, scoped APIs and explicit confirmations.
-- **ACL**: Scope + Allow alternatives, default deny within scope, OR grants and AND overlapping scopes; summary lists with transactional rule dialogs, neutral empty ACL paths, generated ACL/rate summaries and stable IDs. NewACL / ACL.Evaluate / ACLRule / ACLGrant / ACLDecision; legacy development policies remain compatible. Gateway remains L7-only.
 - **AES-GCM compatibility**: Released dependencies select crypto v1.5.9; shared symmetric decryption accepts embedded random IVs and legacy configured IVs. Existing public APIs remain unchanged.
 - **External addressing**: independent `Config.ExternalAddress` / `Config.AdminExternalAddress`; HTTPS reverse-proxy login, Secure Cookie and management writes use one HTTP snapshot. Business ingress defaults to direct and overwrites client metadata even with a supplied ID. AdminHandler defaults to controlled internal relay, so HTTPS self-proxy works without source configuration. Optional policies enhance each independent listener.
 - **Authentication patch**: permanent API keys survive zero-instant and legacy zero-time serialization across UTC, Shanghai and New York; finite expiry and Host permissions remain enforced.

@@ -182,7 +182,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - PostgreSQL Schema 同步：按原始生成命名（含长名称 hash）事务同步普通/唯一索引，保护约束支撑及外部命名索引；公开 API 不变。
 - 固定 CHAR/BPCHAR 查询字符串去除右侧存储补空格；前导空白、VARCHAR/TEXT 尾空格保留。
 
-### go/discover v1.5.29
+### go/discover v1.5.30
+
+- StartWithPorts 与 NodeInfo.Endpoint 支持实例命名端口。UpdateCalls 支持运行时更新及撤销调用配置。
 
 - `CallLog.Canceled` 标记可通过 `errors.Is(err, context.Canceled)` 识别的取消。取消保留 Trace ID 和错误信息，按 INFO 输出。HTTP 失败状态和超时仍按 WARNING 输出。使用 Log v1.5.24。
 
@@ -201,7 +203,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 极简的服务发现与负载均衡调用。
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.65
+### go/service v1.5.66
+
+- ListenTCP 支持 macOS 套接字激活。UpdateCalls 与 UpdateAccessTokenCallers 支持热更新出站和入站授权。
 
 - **已发布 v1.5.65** 按应用名代理 HTTP 请求时只转发当前请求的 Cookie，不沿用之前的响应 Cookie。多条 Set-Cookie 仍分别返回。
 
@@ -236,7 +240,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH 跳板，支持节点主动注册、后台临时运维通道、实时会话统计、分组授权、子账号管理、命令审计与相近会话合并、按组可选的终端回放与 vi/vim 文件差异。
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.45
+### go/gateway v1.5.46
+
+- Host 与正向代理 ACL 首条命中生效，NewACLWithDefault 指定未命中动作。启动时备份并迁移旧规则。支持按需开启 HTTP 与 CONNECT 正向代理、远程进程托管、套接字激活和授权热更新。
 
 - 最少实例数设为 0 后保存发布，待实例停止后可删除服务。管理页按需读取卡片、节点、历史和编辑数据，通过 Log v1.5.25 读取拓扑快照。
 
@@ -266,7 +272,6 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - **已发布 v1.5.30**：管理台新建 Host 默认 `GET /healthz`、期望 HTTP 200。手动测试遇到 404 时可试探并显式采用首页，定时检查使用已发布路径。监控任务失败时记录原因和可定位的 Host。
 - **已发布 / Released v1.5.29**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Host 回收站**：删除保留完整草稿/发布/历史与加密凭据；恢复原发布配置并保留独立草稿，冲突拒绝、修订号递增；仅回收站可永久删除。复用共享状态 CAS、同步、重启/灾后恢复、脱敏与按 Host 授权 API。
-- **ACL**：Scope 保护范围 + Allow 放行条件，范围内默认拒绝、放行 OR、重叠范围 AND；规则摘要列表与独立编辑弹窗、中立的空 ACL 路径、ACL/限流自动摘要与稳定 ID。NewACL / ACL.Evaluate / ACLRule / ACLGrant / ACLDecision，兼容旧开发规则。Gateway 保持纯 L7。
 - **AES-GCM 兼容性**：正式依赖选中 crypto v1.5.9，共享对称解密支持随机 IV 新格式和原固定 IV 格式，原公开 API 不变。
 - **External addressing**: independent `Config.ExternalAddress` / `Config.AdminExternalAddress`; HTTPS reverse-proxy login, Secure Cookie and management writes use one HTTP snapshot. Business ingress defaults to direct and overwrites client metadata even with a supplied ID. AdminHandler defaults to controlled internal relay, so HTTPS self-proxy works without source configuration. Optional policies enhance each independent listener.
 - **认证补丁**：永久 API Key 兼容零时刻及旧零时间的时区序列化，真实过期与 Host 权限仍生效；UTC、上海、纽约持久化及重启验证通过。
