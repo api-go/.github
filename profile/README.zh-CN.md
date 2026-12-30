@@ -41,7 +41,7 @@
 标准及整数填充编解码。
 - **API**: `Hex`, `UnHex`, `Base64`, `UnBase64`, `Base64Raw`, `URLBase64`, `UnURLBase64`, `URLBase64Raw`, `URLEncode`, `UnURLEncode`, `HTMLEscape`, `HTMLUnescape`, `UTF8Valid`, `NewIntEncoder`, `EncodeInt`, `AppendInt`, `DecodeInt`, `ExchangeInt`, `FillInt`, `HashInt`, `FoldInt`, `SortJoin`
 
-### go/js v1.5.20
+### go/js v1.5.21
 - **已发布 / Released v1.5.20**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 按解析后的语法检查命名函数，不再误拒绝字符串、注释、模板和正则中的相同文本。
 基于 goja 的轻量级低代码引擎，支持自动桥接与安全模式。
@@ -110,7 +110,9 @@
 - **导出与存储**：五种语言保留 12～16 字节 IV；Go 直接设置默认 AES（观察者需在包变量初始化时注册）。严格密钥认证、目录边界约束、独占创建及 Unix 0600 敏感文件权限。
 - **新增 Library API**：`RemoveKeystore`、`KeySet.SourceFingerprint`、`OpenMemoryKeySet`。Windows 代理和库可交叉编译，CLI 仍受 shell v1.5.8 平台隔离问题阻塞。
 
-### go/log v1.5.25
+### go/log v1.5.26
+
+- 多协程按文件保序写入，支持 AddSensitive 动态追加脱敏字段。
 
 - `collector.Client.LatestTopology(ctx, apps)` 按来源应用读取最近五分钟拓扑快照，启动后检查 `Partial` 判断窗口是否完整。
 
@@ -124,7 +126,10 @@
 - **API**: `Debug`, `Info`, `Warning`, `Error`, `As`, `New`, `NewLogger`, `SetDefaultConfig`, `SetDefaultName`, `Viewable`, `ToJSON`, `GetEntry`, `WithEntry`, `RegisterType`, `GetMeta`, `LoadMeta`, `SetMetaFilePath`, `Marshal`, `RegisterWriterMaker`, `AddStdLogFilter`, `SetStdLogOutput`, `GetDroppedLogs`, `WriterService.Start`, `WriterService.Stop`, `WriterService.Status`
 - **文件输出**：默认 `.gz` + `.dict` 实时压缩，NoCompress=true 保留旧 JSON 数组明文；空 SplitTag 使用固定文件，非空按标签分割。服务启停外同步刷新，运行中异步缓冲写入。
 
-### go/http v1.5.20
+### go/http v1.5.21
+
+- 新增 OriginDNS.Validate、LookupFunc、OriginDialer，支持 UDP、TCP、DoH 和 DoT。零值使用系统解析，切换策略时更换 Transport 并关闭旧空闲连接。
+
 - 默认 HTTP 客户端共享独立连接池，单目标最多保留 128 条空闲连接，总计 1024 条。
 - **已发布 / Released v1.5.19**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **External address**: `ExternalAddressPolicy`, `NewExternalAddressResolver`, `ExternalAddressResolver.Prepare`, `RequestExternalAddress`, `PreparedExternalAddress`, `ExternalAddress.IsHTTPS/SameOrigin/RelayHeaders`. Default controlled-service Request-ID relay; optional Mode direct/trusted and direct-peer CIDRs. Paired single-value forwarding headers, pinned snapshots and structured Origin checks; Forwarded is unsupported. Request-ID is relay context, not authentication.
@@ -133,19 +138,19 @@
 极致精简的高性能 HTTP 客户端。
 - **API**: `NewClient`, `NewClientH2C`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Do`, `DoContext`, `ManualDoContext`, `To`, `Open`, `OpenContext`, `Client.Clone`, `Client.WebSocketDialer`, `Client.SetWebSocketDialer`, `Client.SetWebSocketHTTP2`, `Client.SetWebSocketOptions`, `IsWebSocketRequest`, `UpgradeWebSocket`
 
-### go/mail v1.5.11
+### go/mail v1.5.12
 - **已发布 / Released v1.5.11**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 极致精简的高性能邮件客户端。
 - **API**: `Send`, `MustSend`, `Recv`, `MustRecv`, `New`, `MustNew`, `NewWithConfig`, `GetMailbox`, `ParseAddr`, `FormatAddr`
 
-### go/task v1.5.18
+### go/task v1.5.19
 - **已发布 / Released v1.5.18**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **AES-GCM 兼容性**：正式依赖选中 crypto v1.5.9，共享对称解密支持随机 IV 新格式和原固定 IV 格式，原公开 API 不变。
 轻量级任务调度与生命周期管理。
 - **API**: `Add`, `Scheduler.Start`, `Scheduler.Stop`, `Get`, `List`, `Remove`, `Run`, `WithPolicy`, `WithTimeout`, `NewScheduler`, `WithLogger`, `Logger`, `State`, `Snapshot`, `Disable`, `Enable`, `Config.FailureRetryDelay`, `Snapshot.RetryAt`
 - **队列库**: `github.com/api-go/task/queue`: `Add`, `Fetch`, `FetchDecoded`, `Finish`, `AddAfter`, `Retry`, `Fail`, `Stats`, `PeekFailed`
 
-### go/redis v1.5.26
+### go/redis v1.5.27
 - **v1.5.26**：Redis 6.0+ ACL 认证支持连接 URL 中的用户名或 `Config.Username`，兼容加密密码和仅密码认证。
 - **已发布 / Released v1.5.25**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **v1.5.22**: Redis.StartAsync provides nonblocking subscription recovery; Stop cancels reconnect waits; reset callbacks run outside locks after acknowledgement; PUBLISH reports zero-subscriber success.
@@ -154,7 +159,7 @@
 - **API**: `GetRedis`, `NewRedis`, `Do`, `Subscribe`, `PUBLISH`, `NewIDMaker`, `SetConfig`, `SetConfigIfAbsent`, `ZRangeByScore`
 - **ID 重建边界**: 命名连接池替换后丢弃旧预留序号；业务数据保留时，Redis ID 计数器也必须保留。
 
-### go/starter v1.5.18
+### go/starter v1.5.19
 - 适配 Windows 进程和信号操作。
 - **已发布 / Released v1.5.17**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Built-in commands**: `log` (default -tail 100 -f) and `logv`; dispatched before lifecycle startup, custom AddCommand can override.
@@ -162,7 +167,7 @@
 服务生命周期与后台运行管控。
 - **API**: `Register`, `Start`, `Wait`, `SetAppInfo`, `SetUsage`, `AddCommand`, `AddRemoteCommand`, `OnStarting`, `OnStarted`, `OnStopping`, `OnStopped`
 
-### go/api v1.5.24
+### go/api v1.5.25
 - **已发布 / Released v1.5.24**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **AES-GCM 兼容性**：正式依赖选中 crypto v1.5.9，共享对称解密支持随机 IV 新格式和原固定 IV 格式，原公开 API 不变。
 已发布修订：动态 Action 配置不混入供应商请求体，保留继承的显式 payload 默认值及调用方业务字段。
@@ -172,7 +177,7 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 第三方 API 调度引擎，消除 SDK 摩擦。
 - **API**: `Call`, `CallBy`, `Load`, `RegisterAction`, `RemoveAction`, `RegisterSigner`, `RegisterJSSigner`, `GetSigner`, `RemoveSigner`, `RegisterFilter`, `RegisterJSFilter`, `RemoveFilter`, `ParseActionYAML`, `PatchActionTokens`, `ConvertActionJSONToYAML`, `ModelConfigured`, `Action`, `CallOptions`, `MockInputError`, `Result`
 
-### go/db v1.5.27
+### go/db v1.5.28
 - **已发布 / Released v1.5.27**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **AES-GCM 兼容性**：正式依赖选中 crypto v1.5.9，共享对称解密支持随机 IV 新格式和原固定 IV 格式，原公开 API 不变。
 意图优先的极简数据库抽象层，支持影子删除与自动版本。
@@ -182,7 +187,7 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - PostgreSQL Schema 同步：按原始生成命名（含长名称 hash）事务同步普通/唯一索引，保护约束支撑及外部命名索引；公开 API 不变。
 - 固定 CHAR/BPCHAR 查询字符串去除右侧存储补空格；前导空白、VARCHAR/TEXT 尾空格保留。
 
-### go/discover v1.5.30
+### go/discover v1.5.31
 
 - StartWithPorts 与 NodeInfo.Endpoint 支持实例命名端口。UpdateCalls 支持运行时更新及撤销调用配置。
 
@@ -203,7 +208,7 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 极简的服务发现与负载均衡调用。
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.66
+### go/service v1.5.67
 
 - ListenTCP 支持 macOS 套接字激活。UpdateCalls 与 UpdateAccessTokenCallers 支持热更新出站和入站授权。
 
@@ -235,12 +240,15 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 核心微服务框架。
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/jump v0.0.4
+### go/jump v0.0.5
 
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH 跳板，支持节点主动注册、后台临时运维通道、实时会话统计、分组授权、子账号管理、命令审计与相近会话合并、按组可选的终端回放与 vi/vim 文件差异。
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.46
+### go/gateway v1.5.47
+
+- 本机前台进程可通过监听器交接升级。回源连接命中自身监听地址时记录告警并拒绝连接。
+
 
 - Host 与正向代理 ACL 首条命中生效，NewACLWithDefault 指定未命中动作。启动时备份并迁移旧规则。支持按需开启 HTTP 与 CONNECT 正向代理、远程进程托管、套接字激活和授权热更新。
 

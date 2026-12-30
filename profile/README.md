@@ -41,7 +41,7 @@ High-concurrency random generation.
 Standard and integer encoding.
 - **API**: `Hex`, `UnHex`, `Base64`, `UnBase64`, `Base64Raw`, `URLBase64`, `UnURLBase64`, `URLBase64Raw`, `URLEncode`, `UnURLEncode`, `HTMLEscape`, `HTMLUnescape`, `UTF8Valid`, `NewIntEncoder`, `EncodeInt`, `AppendInt`, `DecodeInt`, `ExchangeInt`, `FillInt`, `HashInt`, `FoldInt`, `SortJoin`
 
-### go/js v1.5.20
+### go/js v1.5.21
 - **已发布 / Released v1.5.20**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 Named-function validation uses parsed syntax, preserving matching text in literals and comments.
 Lightweight low-code engine based on goja with automatic bridging and safe mode.
@@ -111,7 +111,9 @@ Secret management and cross-language encryption tool.
 - **Exports and storage**: preserve 12–16 byte IVs in all five languages; Go directly sets default AES (register observers during package variable initialization). Strict keystore authentication, confined paths, exclusive key creation and Unix 0600 secret files.
 - **Library additions**: `RemoveKeystore`, `KeySet.SourceFingerprint`, `OpenMemoryKeySet`. Windows agent/library cross-compile; the CLI remains blocked by shell v1.5.8 platform isolation.
 
-### go/log v1.5.25
+### go/log v1.5.26
+
+- Shared file workers preserve per-file order. Use AddSensitive to extend masking.
 
 - Use `collector.Client.LatestTopology(ctx, apps)` for a five-minute snapshot scoped to source apps. Check `Partial` during warm-up.
 
@@ -125,7 +127,10 @@ Meta-driven asynchronous logging.
 - **API**: `Debug`, `Info`, `Warning`, `Error`, `As`, `New`, `NewLogger`, `SetDefaultConfig`, `SetDefaultName`, `Viewable`, `ToJSON`, `GetEntry`, `WithEntry`, `RegisterType`, `GetMeta`, `LoadMeta`, `SetMetaFilePath`, `Marshal`, `RegisterWriterMaker`, `AddStdLogFilter`, `SetStdLogOutput`, `GetDroppedLogs`, `WriterService.Start`, `WriterService.Stop`, `WriterService.Status`
 - **File output**: defaults to compressed .gz/.dict pairs; NoCompress=true retains plain JSON arrays. Empty SplitTag uses a fixed file, otherwise files split by the tag. Synchronous flush outside service lifetime; buffered asynchronous writes while running.
 
-### go/http v1.5.20
+### go/http v1.5.21
+
+- OriginDNS.Validate, LookupFunc and OriginDialer support UDP, TCP, DoH and DoT. The zero value uses system resolution. Replace the transport and retire idle connections when the policy changes.
+
 - Default HTTP clients share a dedicated idle pool (128 per host, 1024 total).
 - **已发布 / Released v1.5.19**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **External address**: `ExternalAddressPolicy`, `NewExternalAddressResolver`, `ExternalAddressResolver.Prepare`, `RequestExternalAddress`, `PreparedExternalAddress`, `ExternalAddress.IsHTTPS/SameOrigin/RelayHeaders`. Default controlled-service Request-ID relay; optional Mode direct/trusted and direct-peer CIDRs. Paired single-value forwarding headers, pinned snapshots and structured Origin checks; Forwarded is unsupported. Request-ID is relay context, not authentication.
@@ -134,19 +139,19 @@ Meta-driven asynchronous logging.
 High-performance HTTP client.
 - **API**: `NewClient`, `NewClientH2C`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Do`, `DoContext`, `ManualDoContext`, `To`, `Open`, `OpenContext`, `Client.Clone`, `Client.WebSocketDialer`, `Client.SetWebSocketDialer`, `Client.SetWebSocketHTTP2`, `Client.SetWebSocketOptions`, `IsWebSocketRequest`, `UpgradeWebSocket`
 
-### go/mail v1.5.11
+### go/mail v1.5.12
 - **已发布 / Released v1.5.11**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 Lean and high-performance email client.
 - **API**: `Send`, `MustSend`, `Recv`, `MustRecv`, `New`, `MustNew`, `NewWithConfig`, `GetMailbox`, `ParseAddr`, `FormatAddr`
 
-### go/task v1.5.18
+### go/task v1.5.19
 - **已发布 / Released v1.5.18**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **AES-GCM compatibility**: Released dependencies select crypto v1.5.9; shared symmetric decryption accepts embedded random IVs and legacy configured IVs. Existing public APIs remain unchanged.
 Task scheduling and lifecycle management.
 - **API**: `Add`, `Scheduler.Start`, `Scheduler.Stop`, `Get`, `List`, `Remove`, `Run`, `WithPolicy`, `WithTimeout`, `NewScheduler`, `WithLogger`, `Logger`, `State`, `Snapshot`, `Disable`, `Enable`, `Config.FailureRetryDelay`, `Snapshot.RetryAt`
 - **Library**: `github.com/api-go/task/queue`: `Add`, `Fetch`, `FetchDecoded`, `Finish`, `AddAfter`, `Retry`, `Fail`, `Stats`, `PeekFailed`
 
-### go/redis v1.5.26
+### go/redis v1.5.27
 - **v1.5.26**: Redis 6.0+ ACL authentication accepts usernames in connection URLs or `Config.Username`. Encrypted passwords and password-only authentication are supported.
 - **已发布 / Released v1.5.25**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **v1.5.22**: Redis.StartAsync provides nonblocking subscription recovery; Stop cancels reconnect waits; reset callbacks run outside locks after acknowledgement; PUBLISH reports zero-subscriber success.
@@ -155,7 +160,7 @@ Redis client with Pub/Sub.
 - **API**: `GetRedis`, `NewRedis`, `Do`, `Subscribe`, `PUBLISH`, `NewIDMaker`, `SetConfig`, `SetConfigIfAbsent`, `ZRangeByScore`
 - **ID restart handling**: named pool replacement discards cached reservations before allocation; retaining business data requires retained Redis counters.
 
-### go/starter v1.5.18
+### go/starter v1.5.19
 - Windows process and signal support.
 - **已发布 / Released v1.5.17**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **Built-in commands**: `log` (default -tail 100 -f) and `logv`; dispatched before lifecycle startup, custom AddCommand can override.
@@ -163,7 +168,7 @@ Redis client with Pub/Sub.
 Service lifecycle and background management.
 - **API**: `Register`, `Start`, `Wait`, `SetAppInfo`, `SetUsage`, `AddCommand`, `AddRemoteCommand`, `OnStarting`, `OnStarted`, `OnStopping`, `OnStopped`
 
-### go/api v1.5.24
+### go/api v1.5.25
 - **已发布 / Released v1.5.24**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **AES-GCM compatibility**: Released dependencies select crypto v1.5.9; shared symmetric decryption accepts embedded random IVs and legacy configured IVs. Existing public APIs remain unchanged.
 Released patch: dynamic Action configuration stays out of provider payloads; inherited explicit payload defaults and caller fields remain intact.
@@ -172,7 +177,7 @@ Third-party API orchestration engine.
 - Explicit CallOptions.Mode=mock uses declared test fixtures without networking; MockInputError identifies rejected test inputs; simulated results never imply delivery.
 - **API**: `Call`, `CallBy`, `Load`, `RegisterAction`, `RemoveAction`, `RegisterSigner`, `RegisterJSSigner`, `GetSigner`, `RemoveSigner`, `RegisterFilter`, `RegisterJSFilter`, `RemoveFilter`, `ParseActionYAML`, `PatchActionTokens`, `ConvertActionJSONToYAML`, `ModelConfigured`, `Action`, `CallOptions`, `MockInputError`, `Result`
 
-### go/db v1.5.27
+### go/db v1.5.28
 - **已发布 / Released v1.5.27**: safe v1.5.6 / crypto v1.5.11 dependency alignment; published dependencies, no local replacements.
 - **AES-GCM compatibility**: Released dependencies select crypto v1.5.9; shared symmetric decryption accepts embedded random IVs and legacy configured IVs. Existing public APIs remain unchanged.
 Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
@@ -182,7 +187,7 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 - Fixed CHAR/BPCHAR string results remove right storage padding; leading whitespace and VARCHAR/TEXT trailing spaces remain unchanged.
 - PostgreSQL schema reconciliation: reconcile generated ordinary/unique indexes atomically, including hashed long names; preserve constraint-backed and externally named indexes. No public API change.
 
-### go/discover v1.5.30
+### go/discover v1.5.31
 
 - StartWithPorts and NodeInfo.Endpoint expose named ports per instance. UpdateCalls applies grants and revocations at runtime.
 
@@ -204,7 +209,7 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 Service discovery and load balancing.
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.66
+### go/service v1.5.67
 
 - ListenTCP supports macOS socket activation. UpdateCalls and UpdateAccessTokenCallers replace live authorization snapshots.
 
@@ -238,12 +243,15 @@ Core microservice framework.
 - **Ingress**: `Handler`, `SetRequestGate`, `SetClientIPPolicy`, `RelayClientIP`, `PrepareHostPolicy`, `ReplaceHostPolicies`, `SetCertificateProvider`; request-pinned managed policies and explicit proxy CIDR trust. Legacy internal relay remains the default.
 - **API**: `Start`, `AsyncStart`, `Host`, `Register`, `Restful`, `RegisterWebsocket`, `Static`, `Proxy`, `VerifyStruct`, `GetInjectT`
 
-### go/jump v0.0.4
+### go/jump v0.0.5
 
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH bastion with outbound node registration, background temporary tunnels, live session counts, group access, delegated administration, command auditing with grouped exec sessions, optional group-based terminal replay and vi/vim diffs.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.46
+### go/gateway v1.5.47
+
+- Local foreground processes can inherit a listener on fd 3. Signal readiness with byte 1 on fd 4 and wait for byte 1 on fd 5 before accepting. A restart without a retained listener can interrupt traffic. Origin connections to an active gateway listener are blocked and logged.
+
 
 - Host and forward proxy ACLs use the first matching rule, then a fallback action. NewACLWithDefault sets the fallback. Startup backs up legacy rules before migration. Supports opt-in HTTP and CONNECT forwarding, remote process supervision, socket activation and live call grants.
 
