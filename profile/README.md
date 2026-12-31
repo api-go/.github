@@ -215,7 +215,9 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 Service discovery and load balancing.
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.67
+### go/service v1.5.68
+
+- Uses log and the separate log/collector module at v1.5.27. Existing collection settings remain valid.
 
 - ListenTCP supports macOS socket activation. UpdateCalls and UpdateAccessTokenCallers replace live authorization snapshots.
 
@@ -254,7 +256,9 @@ Core microservice framework.
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH bastion with outbound node registration, background temporary tunnels, live session counts, group access, delegated administration, command auditing with grouped exec sessions, optional group-based terminal replay and vi/vim diffs.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.47
+### go/gateway v1.5.48
+
+- Uses Service v1.5.68 with log and log/collector at v1.5.27.
 
 - Local foreground processes can inherit a listener on fd 3. Signal readiness with byte 1 on fd 4 and wait for byte 1 on fd 5 before accepting. A restart without a retained listener can interrupt traffic. Origin connections to an active gateway listener are blocked and logged.
 

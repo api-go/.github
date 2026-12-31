@@ -214,7 +214,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 极简的服务发现与负载均衡调用。
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.67
+### go/service v1.5.68
+
+- 使用 log 和独立的 log/collector v1.5.27，采集配置不变。
 
 - ListenTCP 支持 macOS 套接字激活。UpdateCalls 与 UpdateAccessTokenCallers 支持热更新出站和入站授权。
 
@@ -251,7 +253,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH 跳板，支持节点主动注册、后台临时运维通道、实时会话统计、分组授权、子账号管理、命令审计与相近会话合并、按组可选的终端回放与 vi/vim 文件差异。
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.47
+### go/gateway v1.5.48
+
+- 使用 Service v1.5.68，log 和 log/collector 均为 v1.5.27。
 
 - 本机前台进程可通过监听器交接升级。回源连接命中自身监听地址时记录告警并拒绝连接。
 
