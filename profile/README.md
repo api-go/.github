@@ -111,7 +111,9 @@ Secret management and cross-language encryption tool.
 - **Exports and storage**: preserve 12–16 byte IVs in all five languages; Go directly sets default AES (register observers during package variable initialization). Strict keystore authentication, confined paths, exclusive key creation and Unix 0600 secret files.
 - **Library additions**: `RemoveKeystore`, `KeySet.SourceFingerprint`, `OpenMemoryKeySet`. Windows agent/library cross-compile; the CLI remains blocked by shell v1.5.8 platform isolation.
 
-### go/log v1.5.26
+### go/log v1.5.27
+
+- Console rendering, local queries and command APIs no longer require shell or Bleve.
 
 - Shared file workers preserve per-file order. Use AddSensitive to extend masking.
 
@@ -126,6 +128,10 @@ Secret management and cross-language encryption tool.
 Meta-driven asynchronous logging.
 - **API**: `Debug`, `Info`, `Warning`, `Error`, `As`, `New`, `NewLogger`, `SetDefaultConfig`, `SetDefaultName`, `Viewable`, `ToJSON`, `GetEntry`, `WithEntry`, `RegisterType`, `GetMeta`, `LoadMeta`, `SetMetaFilePath`, `Marshal`, `RegisterWriterMaker`, `AddStdLogFilter`, `SetStdLogOutput`, `GetDroppedLogs`, `WriterService.Start`, `WriterService.Stop`, `WriterService.Status`
 - **File output**: defaults to compressed .gz/.dict pairs; NoCompress=true retains plain JSON arrays. Empty SplitTag uses a fixed file, otherwise files split by the tag. Synchronous flush outside service lifetime; buffered asynchronous writes while running.
+
+### go/log/collector v1.5.27
+
+- Install `github.com/api-go/log/collector` separately for Client.Run, Server.ServeHTTP, Tail, LatestTopology and Bleve daily indexes. The import path is unchanged. Requires log v1.5.27 or newer.
 
 ### go/http v1.5.21
 

@@ -110,7 +110,9 @@
 - **导出与存储**：五种语言保留 12～16 字节 IV；Go 直接设置默认 AES（观察者需在包变量初始化时注册）。严格密钥认证、目录边界约束、独占创建及 Unix 0600 敏感文件权限。
 - **新增 Library API**：`RemoveKeystore`、`KeySet.SourceFingerprint`、`OpenMemoryKeySet`。Windows 代理和库可交叉编译，CLI 仍受 shell v1.5.8 平台隔离问题阻塞。
 
-### go/log v1.5.26
+### go/log v1.5.27
+
+- 基础模块保留控制台渲染、本地查询和命令接口，移除 shell 和 Bleve 依赖。
 
 - 多协程按文件保序写入，支持 AddSensitive 动态追加脱敏字段。
 
@@ -125,6 +127,10 @@
 高性能 Meta 驱动的异步脱敏日志。
 - **API**: `Debug`, `Info`, `Warning`, `Error`, `As`, `New`, `NewLogger`, `SetDefaultConfig`, `SetDefaultName`, `Viewable`, `ToJSON`, `GetEntry`, `WithEntry`, `RegisterType`, `GetMeta`, `LoadMeta`, `SetMetaFilePath`, `Marshal`, `RegisterWriterMaker`, `AddStdLogFilter`, `SetStdLogOutput`, `GetDroppedLogs`, `WriterService.Start`, `WriterService.Stop`, `WriterService.Status`
 - **文件输出**：默认 `.gz` + `.dict` 实时压缩，NoCompress=true 保留旧 JSON 数组明文；空 SplitTag 使用固定文件，非空按标签分割。服务启停外同步刷新，运行中异步缓冲写入。
+
+### go/log/collector v1.5.27
+
+- 独立安装 `github.com/api-go/log/collector` 可使用 Client.Run、Server.ServeHTTP、Tail、LatestTopology 和 Bleve 按日索引。原导入路径不变，需要 log v1.5.27 或更高版本。
 
 ### go/http v1.5.21
 
