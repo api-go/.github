@@ -193,7 +193,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - PostgreSQL Schema 同步：按原始生成命名（含长名称 hash）事务同步普通/唯一索引，保护约束支撑及外部命名索引；公开 API 不变。
 - 固定 CHAR/BPCHAR 查询字符串去除右侧存储补空格；前导空白、VARCHAR/TEXT 尾空格保留。
 
-### go/discover v1.5.31
+### go/discover v1.5.32
+
+`ParseTarget`、`GetAppNodes` 和调用客户端支持 `app:port`、基础应用授权和实例筛选。`StartWithServices` 在注册租约中发布端口能力和可选的服务流认证。空键可指定受保护的默认入口，`PrimaryAddr` 保留部署地址。`PrivateIP` 选择私网地址。受保护的 TCP 流使用 `NewStreamServer`、`Authorize` 和 `NodeInfo.OpenStream`。
 
 - StartWithPorts 与 NodeInfo.Endpoint 支持实例命名端口。UpdateCalls 支持运行时更新及撤销调用配置。
 
@@ -214,7 +216,11 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 极简的服务发现与负载均衡调用。
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.68
+### go/service v1.5.69
+
+显式代理在启动前调用 `WebServer.SetProxyRequestGate`，保留 TLS 上 HTTP/2 请求的明文 HTTP 目标地址。CONNECT 保留原始目标，普通 HTTPS 继续按反向规则处理。`service.RelayWriter` 记录最终响应状态，不采样代理正文。托管反向代理支持 `应用名:端口名`。`HostPolicy.CompileProxyMatch` 仅为设置了 `ProxyRule.Match` 的规则预编译条件。命中路径后才计算条件，返回 false 时继续匹配，错误返回 403。
+
+`WebServer.SetTransportHandler` 注册 TCP、UDP 处理器，`TransportBindings` 返回实际绑定地址。`TCPMux.Serve` 仅接收已登记协议。可选的 `TCPMux.Wrap` 和 `WebServer.SetTCPMux` 按首字节分流，限制待识别连接和二进制会话。
 
 - 使用 log 和独立的 log/collector v1.5.27，采集配置不变。
 
@@ -253,7 +259,9 @@ CallOptions.Mode=mock 使用声明的测试输入/应答，零网络调用，明
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH 跳板，支持节点主动注册、后台临时运维通道、实时会话统计、分组授权、子账号管理、命令审计与相近会话合并、按组可选的终端回放与 vi/vim 文件差异。
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.48
+### go/gateway v1.5.49
+
+正向、反向和四层代理共用 `应用名:端口名`。四层仅匹配本地监听，支持来源 IP 会话保持、双栈来源通配和端口能力识别。`Manager.ChangeLayer4` 通过 `draftKey` 暂存协议和端口的修改，发布或回滚时同步切换入口。两种 Host 代理只预设访问目标的路径，访问来源默认不限，兼容旧版拆分目标。正反向规则共享 Host ACL 和限流。HTTPS 入口支持 HTTP/1.1 和 HTTP/2 代理请求，上游负责代理认证。
 
 - 使用 Service v1.5.68，log 和 log/collector 均为 v1.5.27。
 

@@ -193,7 +193,9 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 - Fixed CHAR/BPCHAR string results remove right storage padding; leading whitespace and VARCHAR/TEXT trailing spaces remain unchanged.
 - PostgreSQL schema reconciliation: reconcile generated ordinary/unique indexes atomically, including hashed long names; preserve constraint-backed and externally named indexes. No public API change.
 
-### go/discover v1.5.31
+### go/discover v1.5.32
+
+`ParseTarget`, `GetAppNodes` and callers resolve `app:port` using the base grant. `StartWithServices` publishes endpoint capabilities and optional authenticated streams under the registration lease. An empty key selects a protected default while retaining the deployment address. `PrimaryAddr` preserves instance identity. `PrivateIP` selects a private address. Use `NewStreamServer`, `Authorize` and `NodeInfo.OpenStream` for protected TCP.
 
 - StartWithPorts and NodeInfo.Endpoint expose named ports per instance. UpdateCalls applies grants and revocations at runtime.
 
@@ -215,7 +217,11 @@ Convention-over-configuration ORM with shadow-delete, auto-versioning, and FTS.
 Service discovery and load balancing.
 - **API**: `Init`, `Start`, `Stop`, `Wait`, `EasyStart`, `NewCaller`, `Get`, `Post`, `Put`, `Delete`, `Head`, `Caller.Open`, `Caller.OpenContext`, `Caller.WebSocketClient`, `AddExternalApp`, `GetAppNodes`, `SetNode`, `SetLoadBalancer`, `SetRoute`, `SetHTTPClient`, `Caller.DoRequest`, `HealthHandler`, `SetHealthHandler`, `Middleware`, `PrepareRequest`, `NodeInfo.State`
 
-### go/service v1.5.68
+### go/service v1.5.69
+
+Explicit proxies can call `WebServer.SetProxyRequestGate` before startup to retain HTTP destinations over TLS HTTP/2. CONNECT preserves its authority and ordinary HTTPS requests keep their origin paths. `service.RelayWriter` records the final status without sampling proxy bodies. Managed reverse proxies accept `app:port`. `HostPolicy.CompileProxyMatch` compiles optional `ProxyRule.Match` predicates once. A predicate runs after path matching. False tries the next rule and an error returns 403.
+
+`WebServer.SetTransportHandler` and `TransportBindings` manage TCP/UDP listeners. `TCPMux.Serve` accepts registered protocols only. Optional `TCPMux.Wrap` and `WebServer.SetTCPMux` dispatch client-first TCP protocols on a shared listener with bounded pending and active connections.
 
 - Uses log and the separate log/collector module at v1.5.27. Existing collection settings remain valid.
 
@@ -256,7 +262,9 @@ Core microservice framework.
 - [jump](https://github.com/api-go/jump/releases/tag/v0.0.4) · SSH bastion with outbound node registration, background temporary tunnels, live session counts, group access, delegated administration, command auditing with grouped exec sessions, optional group-based terminal replay and vi/vim diffs.
 - **API**: `api/enroll`, `api/groups`, `api/register-command`, `api/policy`, `api/policy?live=1`, `api/temporary`, `api/operators`, `api/accounts`, `api/password`, `api/me`, `api/keys`, `api/invitations`, `api/activity`, `api/audit`, `api/audit?page=1&category=session&merge=1`, `api/media/{kind}/{id}`, `api/keys/{id}/reveal`
 
-### go/gateway v1.5.48
+### go/gateway v1.5.49
+
+Layer 4 and both Host proxy modes use `app:port`. Stream rules match configured local listeners and support source IP affinity, explicit dual-stack wildcard access and per-instance SOCKS5 UDP. `Manager.ChangeLayer4` accepts a `draftKey` to change protocol and port on publication. Rollback restores the former binding. Both Host editors start with a path under Request target and no source filter. Legacy split destinations remain valid. Host ACL and quotas support both directions. HTTP/1.1 and HTTP/2 proxy requests share the same HTTPS listener. Selected upstream services handle proxy credentials.
 
 - Uses Service v1.5.68 with log and log/collector at v1.5.27.
 
